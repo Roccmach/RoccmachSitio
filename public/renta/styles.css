@@ -1,0 +1,348 @@
+/* ROCCMACH: styles scoped to the landing root for reuse in an existing site. */
+html{scroll-behavior:smooth;scroll-padding-top:108px}body{margin:0;background:#0b0b0c}
+#rocc-rental-root{--red:#d32f2f;--red-deep:#b62424;--ink:#0b0b0c;--char:#161618;--muted:#5d5d65;--light:#f5f5f6;--line:#ffffff24;font-family:'Open Sans',Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--light);overflow:clip}
+#rocc-rental-root *,#rocc-rental-root *::before,#rocc-rental-root *::after{box-sizing:border-box}
+#rocc-rental-root [hidden]{display:none!important}
+#rocc-rental-root h1,#rocc-rental-root h2,#rocc-rental-root h3,#rocc-rental-root h4,#rocc-rental-root p,#rocc-rental-root figure{margin:0}
+#rocc-rental-root h1,#rocc-rental-root h2,#rocc-rental-root h3,#rocc-rental-root h4{font-family:Poppins,Arial,sans-serif}
+#rocc-rental-root a{color:inherit;text-decoration:none}
+#rocc-rental-root button,#rocc-rental-root input,#rocc-rental-root select,#rocc-rental-root textarea{font:inherit}
+#rocc-rental-root button,#rocc-rental-root a,#rocc-rental-root input,#rocc-rental-root select,#rocc-rental-root textarea,#rocc-rental-root summary{-webkit-tap-highlight-color:transparent}
+#rocc-rental-root button{cursor:pointer}
+#rocc-rental-root button:focus-visible,#rocc-rental-root a:focus-visible,#rocc-rental-root summary:focus-visible{outline:3px solid #f1a349;outline-offset:5px}
+#rocc-rental-root img{max-width:100%;display:block}
+#rocc-rental-root svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rocc-rental-root .svg-library{position:absolute;width:0;height:0;overflow:hidden}
+#rocc-rental-root .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#rocc-rental-root .container{width:min(1200px,calc(100% - 72px));margin-inline:auto}
+#rocc-rental-root .section-pad{padding:104px 0}
+#rocc-rental-root .eyebrow{font-family:Poppins,Arial,sans-serif;font-size:.8rem;line-height:1.5;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:20px}
+#rocc-rental-root .light-red{color:#f35d5d}
+#rocc-rental-root h2{font-size:clamp(2.35rem,4.1vw,3.65rem);line-height:1.08;font-weight:900;letter-spacing:-.045em}
+#rocc-rental-root .red-text{color:var(--red)}
+#rocc-rental-root .outline-text{-webkit-text-stroke:1px #c6c6cb;color:transparent}
+#rocc-rental-root .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:54px;padding:16px 24px;border:0;border-radius:10px;font-family:Poppins,Arial,sans-serif;font-size:.9rem;line-height:1.35;font-weight:800;text-transform:uppercase;letter-spacing:.02em;text-align:center;transition:background .2s,transform .2s,box-shadow .2s;cursor:pointer;text-decoration:none}
+#rocc-rental-root .btn:hover{transform:translateY(-2px)}
+#rocc-rental-root .btn-red{color:#fff;background:var(--red);box-shadow:0 10px 26px -14px #d32f2f99}
+#rocc-rental-root .btn-red:hover{background:var(--red-deep)}
+#rocc-rental-root .btn-dark{background:var(--ink);color:#fff}
+#rocc-rental-root .btn-dark:hover{background:#303036}
+#rocc-rental-root .btn-green{background:#087e3f;color:#fff}
+#rocc-rental-root .btn-green:hover{background:#05642f}
+#rocc-rental-root .btn-white{background:#fff;color:var(--ink)}
+#rocc-rental-root .text-link{display:inline-flex;align-items:center;border:0;border-bottom:1px solid currentColor;padding:5px 0;background:none;color:var(--ink);font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:.9rem;line-height:1.5;text-align:left;cursor:pointer}
+#rocc-rental-root .text-link:hover{color:var(--red)}
+#rocc-rental-root .text-link.light{color:#fff}
+#rocc-rental-root .skip-link{position:fixed;top:0;left:24px;z-index:100;background:#fff;color:#111;padding:12px 20px;transform:translateY(-120%)}
+#rocc-rental-root .skip-link:focus{transform:translateY(0)}
+
+/* Floating header, consistent with the official rounded dark navigation. */
+#rocc-rental-root .site-header{position:absolute;top:0;left:0;right:0;z-index:40;padding:14px 24px}
+#rocc-rental-root .site-header.is-sticky{position:fixed;animation:nav-in .2s ease-out}
+#rocc-rental-root .nav-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding:10px 14px 10px 25px;border-radius:16px;border:1px solid var(--line);background:#0b0b0ce8;backdrop-filter:blur(16px)}
+#rocc-rental-root .brand{display:block;width:155px;flex:none}
+#rocc-rental-root .brand img{width:155px;height:auto}
+#rocc-rental-root .desktop-nav{display:flex;gap:32px;align-items:center}
+#rocc-rental-root .desktop-nav a{color:#d6d6d8;font-family:Poppins,Arial,sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#rocc-rental-root .desktop-nav a:hover{color:#fff}
+#rocc-rental-root .nav-cta{min-height:46px;font-size:.76rem;padding:14px 19px}
+#rocc-rental-root .menu-toggle{display:none;background:none;border:0;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:white}
+#rocc-rental-root .menu-toggle span{display:block;width:23px;height:2px;background:currentColor;transition:transform .2s}
+#rocc-rental-root .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+#rocc-rental-root .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+#rocc-rental-root .mobile-menu{margin:8px auto 0;max-width:1280px;border-radius:16px;padding:12px;background:#161618;border:1px solid var(--line)}
+#rocc-rental-root .mobile-menu a{display:block;padding:12px 14px;color:#fff;font-family:Poppins,Arial,sans-serif;font-size:.9rem;font-weight:600}
+
+/* Hero: stable offer, real brand photography, and one conversion route. */
+#rocc-rental-root .hero{position:relative;isolation:isolate;min-height:790px;background:#0b0b0c;color:#fff;padding-top:157px;overflow:hidden}
+#rocc-rental-root .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:59% center;z-index:-3}
+#rocc-rental-root .hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#080809f5 0%,#080809db 29%,#0808098c 53%,#08080920 80%),linear-gradient(0deg,#0b0b0c 0%,transparent 34%,#0b0b0c40 100%)}
+#rocc-rental-root .hero-inner{display:flex;position:relative;min-height:473px;align-items:flex-end;justify-content:space-between;padding-bottom:44px}
+#rocc-rental-root .hero-copy{max-width:735px}
+#rocc-rental-root h1{font-size:clamp(3.3rem,5.7vw,5.2rem);line-height:1.02;letter-spacing:-.047em;font-weight:900}
+#rocc-rental-root h1 span{color:#f04b4b;font-size:.84em}
+#rocc-rental-root .hero .eyebrow{margin-bottom:16px}
+#rocc-rental-root .hero-description{font-size:1.08rem;max-width:535px;line-height:1.7;margin-top:24px;color:#ededee}
+#rocc-rental-root .hero-actions{display:flex;align-items:center;gap:28px;margin-top:28px}
+#rocc-rental-root .hero-detail{margin-top:19px;font-size:.82rem;line-height:1.65;color:#d6d6da}
+#rocc-rental-root .hero-caption{width:235px;flex:none;margin-bottom:12px;padding-left:18px;border-left:2px solid var(--red);text-shadow:0 2px 16px #000}
+#rocc-rental-root .hero-caption>span{font-size:.65rem;letter-spacing:.16em;font-weight:700;color:#ececee}
+#rocc-rental-root .hero-caption p{font-size:1.2rem;line-height:1.5;margin-top:10px}
+#rocc-rental-root .hero-caption strong{font-family:Poppins,Arial,sans-serif;font-weight:700}
+#rocc-rental-root .hero-bottom{display:flex;border-top:1px solid #ffffff29;padding-top:26px;padding-bottom:28px;gap:58px}
+#rocc-rental-root .hero-bottom span{font-size:.76rem;color:#b9b9c1;letter-spacing:.025em}
+#rocc-rental-root .hero-bottom strong{display:block;color:#fff;font-family:Poppins,Arial,sans-serif;font-size:1rem;letter-spacing:-.02em;margin-bottom:4px}
+#rocc-rental-root .red-ribbon{background:var(--red);color:#fff;overflow:hidden;border-top:1px solid #e94d4d}
+#rocc-rental-root .red-ribbon>div{max-width:1200px;min-height:54px;margin:auto;display:flex;gap:30px;justify-content:space-between;align-items:center;font-family:Poppins,Arial,sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.08em;white-space:nowrap;padding:0 36px}
+#rocc-rental-root .red-ribbon span{font-size:1rem;opacity:.6}
+
+/* Guided quote form */
+#rocc-rental-root .quote-section{background:var(--char);color:#fff}
+#rocc-rental-root .quote-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+#rocc-rental-root .quote-intro{padding-top:24px}
+#rocc-rental-root .quote-intro>p:not(.eyebrow){margin-top:26px;color:#c7c7ce;font-size:1rem;max-width:405px}
+#rocc-rental-root .quote-benefits{padding:0;list-style:none;margin:25px 0;color:#e5e5e8;font-size:.91rem}
+#rocc-rental-root .quote-benefits li{position:relative;padding:10px 0 10px 28px}
+#rocc-rental-root .quote-benefits li::before{content:'✓';color:#ed5b5b;position:absolute;left:0;font-weight:700}
+#rocc-rental-root .help-block{border-top:1px solid #ffffff22;padding-top:22px;margin-top:24px;max-width:405px}
+#rocc-rental-root .help-block>span{font-family:Poppins,Arial,sans-serif;font-size:.88rem;font-weight:700}
+#rocc-rental-root .help-block p{font-size:.85rem;color:#b6b6bf;margin-top:6px}
+#rocc-rental-root .phone-link{display:inline-flex;align-items:center;gap:12px;font-family:Poppins,Arial,sans-serif;font-size:1.1rem;font-weight:700;margin-top:28px}
+#rocc-rental-root .phone-link svg{color:#ec5555;width:20px;height:20px}
+#rocc-rental-root .quote-card{background:#fff;color:var(--ink);border-radius:18px;padding:32px;box-shadow:0 25px 90px #0003;min-width:0;scroll-margin-top:110px}
+#rocc-rental-root .form-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.72rem;color:#73737e;font-weight:600}
+#rocc-rental-root .form-kicker{font-family:Poppins,Arial,sans-serif;font-size:.7rem;letter-spacing:.1em;font-weight:800;color:var(--ink)}
+#rocc-rental-root .stepper{display:flex;list-style:none;gap:10px;padding:0;margin:21px 0 30px;font-size:.74rem;font-weight:600;color:#696971}
+#rocc-rental-root .stepper li{flex:1;border-top:3px solid #e4e4e8;padding-top:9px;line-height:1.4}
+#rocc-rental-root .stepper li[aria-current=step]{border-color:var(--red);color:var(--red)}
+#rocc-rental-root .stepper li.done{border-color:#161618;color:#161618}
+#rocc-rental-root .quote-card h3{font-size:1.26rem;line-height:1.35;font-weight:800;letter-spacing:-.03em}
+#rocc-rental-root .form-description{font-size:.86rem;color:#656570;margin:8px 0 21px}
+#rocc-rental-root .duration-field{border:0;margin:0 0 20px;padding:0;min-width:0}
+#rocc-rental-root .duration-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#rocc-rental-root .duration-options label{position:relative;cursor:pointer}
+#rocc-rental-root .duration-options input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+#rocc-rental-root .duration-options label span{min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 8px;border:1px solid #d7d7dd;border-radius:8px;font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;transition:all .15s}
+#rocc-rental-root .duration-options label:hover span{border-color:var(--red);background:#fff7f7}
+#rocc-rental-root .duration-options input:checked+span{border-color:var(--red);background:#fff0f0;color:#b42020;box-shadow:inset 0 0 0 1px var(--red)}
+#rocc-rental-root .duration-options input:focus-visible+span{outline:3px solid #f1a349;outline-offset:3px}
+#rocc-rental-root .short-option{grid-column:span 2}
+#rocc-rental-root .short-option span{color:#6d6d75;background:#f8f8fa}
+#rocc-rental-root .field{margin:16px 0}
+#rocc-rental-root .field label{display:block;font-size:.8rem;line-height:1.5;font-weight:700;margin-bottom:7px;color:#28282d}
+#rocc-rental-root .field label>span:not(.optional){color:var(--red)}
+#rocc-rental-root .optional{font-weight:400;color:#767680;font-size:.7rem;margin-left:4px}
+#rocc-rental-root .field input,#rocc-rental-root .field select,#rocc-rental-root .field textarea{width:100%;min-height:48px;border:1px solid #d3d3da;border-radius:8px;background:#fcfcfd;color:#17171b;padding:12px 13px;font-size:.88rem;line-height:1.4;transition:border .2s,box-shadow .2s}
+#rocc-rental-root .field input::placeholder,#rocc-rental-root .field textarea::placeholder{color:#7b7b84;opacity:1}
+#rocc-rental-root .field input:focus,#rocc-rental-root .field select:focus,#rocc-rental-root .field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #d32f2f12;background:#fff}
+#rocc-rental-root .field [aria-invalid=true]{border-color:#c42020;box-shadow:0 0 0 2px #c4202012}
+#rocc-rental-root .field textarea{resize:vertical;min-height:88px}
+#rocc-rental-root .field select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2343434c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+#rocc-rental-root .field-help{font-size:.75rem;line-height:1.55;color:#6b6b75;margin-top:7px}
+#rocc-rental-root .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#rocc-rental-root .field-row .field{min-width:0;margin:10px 0}
+#rocc-rental-root .form-step>.btn,#rocc-rental-root #monthly-fields>.btn{width:100%;margin-top:6px}
+#rocc-rental-root .form-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px}
+#rocc-rental-root .form-actions .btn{flex:1;max-width:360px;padding-left:14px;padding-right:14px;font-size:.8rem}
+#rocc-rental-root .back-step{border:0;background:transparent;border-bottom:1px solid #bcbcc3;padding:6px 0;font-size:.82rem;color:#55555f;font-weight:600}
+#rocc-rental-root .more-details{border-top:1px solid #e6e6eb;border-bottom:1px solid #e6e6eb;margin:18px 0;padding:13px 0}
+#rocc-rental-root .more-details summary,#rocc-rental-root .message-details summary{font-size:.8rem;font-weight:700;cursor:pointer}
+#rocc-rental-root .more-details summary span{font-weight:400;color:#777781;margin-left:7px;font-size:.72rem}
+#rocc-rental-root .privacy-check{display:flex;gap:10px;font-size:.78rem;line-height:1.6;align-items:flex-start;margin-top:22px;cursor:pointer;color:#55555e}
+#rocc-rental-root .privacy-check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red);flex:none}
+#rocc-rental-root .privacy-check a{text-decoration:underline;color:#a91818}
+#rocc-rental-root .microcopy{color:#74747e;line-height:1.6;font-size:.73rem;margin-top:14px}
+#rocc-rental-root .form-bottom{display:flex;align-items:center;gap:8px;border-top:1px solid #ebebee;padding-top:18px;margin-top:22px;font-size:.7rem;color:#73737c}
+#rocc-rental-root .form-bottom svg{width:15px;height:15px}
+#rocc-rental-root .form-error{background:#fff0f0;color:#b41f1f;padding:12px 14px;font-size:.8rem;line-height:1.5;border-radius:8px;margin-top:16px;border-left:3px solid #b41f1f}
+#rocc-rental-root .short-notice{padding:19px;background:#f5f5f7;border-radius:10px}
+#rocc-rental-root .short-notice h4{font-size:1rem;line-height:1.35;margin-bottom:10px}
+#rocc-rental-root .short-notice>p:not(.microcopy){font-size:.86rem;color:#5b5b65}
+#rocc-rental-root .short-notice .btn{font-size:.75rem;width:100%;margin-top:20px}
+#rocc-rental-root .review-icon{display:flex;align-items:center;justify-content:center;width:45px;height:45px;background:#e8f6ee;color:#087e3f;border-radius:50%;margin-bottom:14px}
+#rocc-rental-root .review-details{margin:20px 0;background:#f5f5f7;border-radius:10px;padding:8px 16px}
+#rocc-rental-root .review-details>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e1e1e6;font-size:.8rem}
+#rocc-rental-root .review-details>div:last-child{border:0}
+#rocc-rental-root .review-details dt{color:#707079}
+#rocc-rental-root .review-details dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#rocc-rental-root .message-details{margin:18px 0}
+#rocc-rental-root .message-details pre{font:inherit;font-size:.76rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7f9;border:1px solid #e8e8ec;border-radius:8px;padding:14px;max-height:260px;overflow:auto;margin-top:10px}
+#rocc-rental-root #whatsapp-send{width:100%}
+#rocc-rental-root .review-actions{display:flex;justify-content:space-between;gap:20px;margin-top:22px}
+#rocc-rental-root .noscript-message{padding:20px;border:1px solid #ddd}
+
+/* Content sections */
+#rocc-rental-root .section-top{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end;margin-bottom:44px}
+#rocc-rental-root .section-top>p{font-size:.96rem;color:#676770;padding-bottom:4px;max-width:390px;justify-self:end}
+#rocc-rental-root .operation-section{background:#f5f5f6}
+#rocc-rental-root .operation-tabs{display:flex;gap:28px;border-bottom:1px solid #ceced6;margin-top:44px}
+#rocc-rental-root .operation-tabs button{border:0;border-bottom:3px solid transparent;background:none;font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:.9rem;color:#707079;padding:17px 0;position:relative;bottom:-1px}
+#rocc-rental-root .operation-tabs button[aria-selected=true]{color:var(--red);border-color:var(--red)}
+#rocc-rental-root .operation-panel{display:grid;grid-template-columns:.7fr 1.4fr 1.15fr;gap:38px;padding:38px 0 0;align-items:start}
+#rocc-rental-root .operation-label{font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.14em;color:#767681;padding-top:8px}
+#rocc-rental-root .operation-panel h3{font-size:1.45rem;line-height:1.35;letter-spacing:-.035em;font-weight:800}
+#rocc-rental-root .operation-panel p{font-size:.91rem;line-height:1.75;color:#65656f;margin-top:15px}
+#rocc-rental-root .operation-data{border-left:1px solid #d8d8de;padding-left:30px}
+#rocc-rental-root .operation-data p{margin:0}
+#rocc-rental-root .operation-data strong{display:block;color:#18181e;font-size:.83rem;margin-bottom:8px}
+#rocc-rental-root .operation-data .text-link{font-size:.78rem;margin-top:20px}
+#rocc-rental-root .equipment-section{background:#ededee}
+#rocc-rental-root .equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#rocc-rental-root .equipment-card{border-radius:14px;background:#fff;overflow:hidden;border:1px solid #ddddE3;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+#rocc-rental-root .equipment-card:hover{box-shadow:0 18px 50px #0b0b0c12;transform:translateY(-4px)}
+#rocc-rental-root .equipment-image{position:relative;aspect-ratio:1.3;overflow:hidden;background:#dadadd}
+#rocc-rental-root .equipment-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#rocc-rental-root .equipment-card:hover .equipment-image img{transform:scale(1.025)}
+#rocc-rental-root .equipment-card:last-child .equipment-image img{object-position:center 57%}
+#rocc-rental-root .image-tag{position:absolute;bottom:14px;left:16px;background:#111114df;color:#fff;border:1px solid #ffffff29;backdrop-filter:blur(8px);font-family:Poppins,Arial,sans-serif;font-size:.58rem;letter-spacing:.09em;font-weight:700;border-radius:5px;padding:7px 10px}
+#rocc-rental-root .equipment-body{padding:26px;display:flex;flex:1;flex-direction:column}
+#rocc-rental-root .equipment-type{color:var(--red);font-family:Poppins,Arial,sans-serif;letter-spacing:.14em;font-size:.7rem;font-weight:700;margin-bottom:12px}
+#rocc-rental-root .equipment-card h3{font-size:1.65rem;line-height:1.12;font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+#rocc-rental-root .equipment-body>p:not(.equipment-type){font-size:.87rem;color:#676771;margin-top:17px;min-height:92px}
+#rocc-rental-root .specs{display:flex;flex-wrap:wrap;gap:6px 14px;padding:16px 0 21px;font-size:.7rem;color:#74747e;line-height:1.5}
+#rocc-rental-root .equipment-card .btn{width:100%;font-size:.76rem;min-height:48px;margin-top:auto}
+#rocc-rental-root .equipment-disclosure{font-size:.76rem;line-height:1.65;color:#6e6e78;margin-top:22px;max-width:930px}
+#rocc-rental-root .equipment-help{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:34px;padding-top:28px;border-top:1px solid #cfcfd5}
+#rocc-rental-root .equipment-help strong{display:block;font-family:Poppins,Arial,sans-serif;font-size:1rem;font-weight:700}
+#rocc-rental-root .equipment-help span{display:block;font-size:.87rem;color:#6a6a74;margin-top:4px}
+#rocc-rental-root .conditions-section{background:#0b0b0c;color:#fff}
+#rocc-rental-root .conditions-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px}
+#rocc-rental-root .conditions-intro>p:not(.eyebrow){color:#bdbdc6;font-size:.98rem;line-height:1.8;margin-top:26px;max-width:390px}
+#rocc-rental-root .conditions-intro .btn{margin-top:30px}
+#rocc-rental-root .conditions-list article{display:flex;gap:24px;padding:24px 0;border-bottom:1px solid #ffffff20}
+#rocc-rental-root .conditions-list article:first-child{padding-top:0}
+#rocc-rental-root .conditions-list article:last-child{border:0;padding-bottom:0}
+#rocc-rental-root .conditions-list svg{width:28px;height:28px;color:#ed5757;margin-top:3px}
+#rocc-rental-root .conditions-list h3{font-size:1.06rem;line-height:1.5;font-weight:700}
+#rocc-rental-root .conditions-list p{font-size:.87rem;color:#aaaab4;line-height:1.75;margin-top:6px}
+#rocc-rental-root .process-section{background:#f5f5f6}
+#rocc-rental-root .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:55px}
+#rocc-rental-root .process-grid article{border-top:1px solid #cfcfd7;padding-top:30px}
+#rocc-rental-root .process-grid svg{width:35px;height:35px;color:var(--red);margin-bottom:20px}
+#rocc-rental-root .process-grid h3{font-size:1.12rem;font-weight:800;line-height:1.4;letter-spacing:-.025em}
+#rocc-rental-root .process-grid p{color:#6a6a74;font-size:.9rem;margin-top:13px;line-height:1.8}
+#rocc-rental-root .proof-section{background:#161618;color:#fff;padding:80px 0}
+#rocc-rental-root .proof-layout{display:grid;grid-template-columns:.85fr 1.2fr;gap:80px;align-items:center}
+#rocc-rental-root .proof-layout figure{position:relative;border-radius:14px;overflow:hidden;background:#2a2a30;max-height:480px}
+#rocc-rental-root .proof-layout figure img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 42%}
+#rocc-rental-root .proof-layout figcaption{position:absolute;bottom:0;left:0;right:0;font-size:.65rem;color:#dcdce1;padding:30px 18px 15px;background:linear-gradient(transparent,#000c)}
+#rocc-rental-root .proof-copy h2{font-size:clamp(2.3rem,4vw,3.4rem)}
+#rocc-rental-root blockquote{margin:30px 0 22px;border-left:3px solid var(--red);padding-left:22px;font-family:Poppins,Arial,sans-serif;font-size:1.24rem;line-height:1.6;font-weight:500;color:#f5f5f7}
+#rocc-rental-root .quote-author{font-family:Poppins,Arial,sans-serif;font-size:.86rem;font-weight:700}
+#rocc-rental-root .quote-author span{display:block;font-family:'Open Sans',Arial,sans-serif;font-size:.76rem;font-weight:400;color:#acacb8;margin-top:3px}
+#rocc-rental-root .proof-note{font-size:.71rem;color:#aaaab6;margin-top:18px}
+#rocc-rental-root .proof-copy .text-link{font-size:.76rem;margin-top:18px}
+#rocc-rental-root .faq-section{background:#fff}
+#rocc-rental-root .faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:100px}
+#rocc-rental-root .faq-layout>div:first-child>p:not(.eyebrow){color:#676771;font-size:.94rem;margin-top:24px;max-width:280px}
+#rocc-rental-root .faq-layout>div:first-child>.text-link{font-size:.85rem;margin-top:22px}
+#rocc-rental-root .faq-list details{border-bottom:1px solid #dfdfe5;padding:0}
+#rocc-rental-root .faq-list details:first-child{border-top:1px solid #dfdfe5}
+#rocc-rental-root .faq-list summary{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0;font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:.92rem;line-height:1.5;cursor:pointer;list-style:none}
+#rocc-rental-root summary::-webkit-details-marker{display:none}
+#rocc-rental-root .faq-list summary>span{width:16px;height:16px;position:relative;flex:none}
+#rocc-rental-root .faq-list summary>span::before,#rocc-rental-root .faq-list summary>span::after{content:'';position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--red)}
+#rocc-rental-root .faq-list summary>span::after{transform:rotate(90deg);transition:transform .2s}
+#rocc-rental-root .faq-list details[open] summary>span::after{transform:rotate(0)}
+#rocc-rental-root .faq-list details[open] summary{color:var(--red)}
+#rocc-rental-root .faq-list details>div{font-size:.88rem;color:#696973;line-height:1.8;padding:0 30px 24px 0}
+#rocc-rental-root .closing-section{background:var(--red);color:#fff;padding:58px 0}
+#rocc-rental-root .closing-layout{display:flex;justify-content:space-between;gap:50px;align-items:center}
+#rocc-rental-root .closing-section .eyebrow{color:#fff;font-size:.7rem;opacity:.85;margin-bottom:16px}
+#rocc-rental-root .closing-section h2{font-size:clamp(1.9rem,3vw,2.65rem);line-height:1.13;letter-spacing:-.04em}
+#rocc-rental-root .closing-section p:not(.eyebrow){margin-top:15px;font-size:.9rem;color:#ffe2e2}
+#rocc-rental-root .closing-section .btn{flex:none;white-space:nowrap}
+#rocc-rental-root .site-footer{background:#0b0b0c;color:#fff;padding:60px 0 30px}
+#rocc-rental-root .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding-bottom:45px}
+#rocc-rental-root .footer-brand{display:block;width:180px}
+#rocc-rental-root .footer-brand img{width:180px;height:auto}
+#rocc-rental-root .footer-grid p{font-size:.85rem;color:#92929d;line-height:1.8;margin-top:20px}
+#rocc-rental-root .footer-grid h3{font-size:.73rem;letter-spacing:.11em;font-weight:700;color:#fff;margin-bottom:20px}
+#rocc-rental-root .footer-grid>div>a:not(.footer-brand),#rocc-rental-root .footer-grid>div>span{display:block;font-size:.82rem;color:#a4a4b0;margin-top:10px}
+#rocc-rental-root .footer-grid a:hover{color:#fff}
+#rocc-rental-root .footer-bottom{display:flex;justify-content:space-between;gap:30px;border-top:1px solid #ffffff20;padding-top:25px;font-size:.7rem;line-height:1.7;color:#91919f}
+#rocc-rental-root .footer-bottom>div{display:flex;gap:26px}
+#rocc-rental-root .floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;border-radius:50px;padding:16px;background:#087e3f;color:#fff;box-shadow:0 5px 24px #0003;transition:background .2s}
+#rocc-rental-root .floating-whatsapp span{font-family:Poppins,Arial,sans-serif;font-size:.72rem;font-weight:700;max-width:0;opacity:0;white-space:nowrap;overflow:hidden;transition:max-width .25s,opacity .25s}
+#rocc-rental-root .floating-whatsapp:hover span,#rocc-rental-root .floating-whatsapp:focus-visible span{max-width:200px;opacity:1}
+#rocc-rental-root .floating-whatsapp:hover{background:#05642f}
+#rocc-rental-root .mobile-quote-bar{display:none}
+#rocc-rental-root .selection-notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;background:#fff;color:#151519;padding:13px 20px;border-radius:10px;box-shadow:0 5px 32px #0003;border-left:4px solid var(--red);font-size:.82rem;max-width:calc(100% - 48px);width:max-content}
+@keyframes nav-in{from{transform:translateY(-10px);opacity:.7}to{transform:translateY(0);opacity:1}}
+
+@media(min-width:1600px){#rocc-rental-root .hero{min-height:855px;padding-top:180px}#rocc-rental-root .hero-inner{min-height:510px}#rocc-rental-root .hero-photo{object-position:center 53%}}
+@media(max-width:1100px){#rocc-rental-root .container{width:calc(100% - 56px)}#rocc-rental-root .quote-layout,#rocc-rental-root .conditions-layout{gap:50px}#rocc-rental-root .desktop-nav{gap:23px}#rocc-rental-root .hero-caption{width:200px}#rocc-rental-root .section-top{gap:40px}#rocc-rental-root .equipment-body{padding:22px}#rocc-rental-root .equipment-card h3{font-size:1.4rem}#rocc-rental-root .equipment-body>p:not(.equipment-type){min-height:114px}#rocc-rental-root .proof-layout{gap:50px}#rocc-rental-root .faq-layout{gap:60px}#rocc-rental-root .operation-panel{gap:25px;grid-template-columns:.6fr 1.2fr 1fr}}
+@media(max-width:900px){#rocc-rental-root .section-pad{padding:80px 0}#rocc-rental-root .desktop-nav{display:none}#rocc-rental-root .nav-cta{margin-left:auto}#rocc-rental-root .menu-toggle{display:flex}#rocc-rental-root .hero{min-height:770px;padding-top:155px}#rocc-rental-root .hero-copy{max-width:640px}#rocc-rental-root h1{font-size:clamp(3rem,7.6vw,4.4rem)}#rocc-rental-root .hero-caption{display:none}#rocc-rental-root .hero-shade{background:linear-gradient(90deg,#080809ef,#0808099c 70%,#08080950),linear-gradient(0deg,#0b0b0c,transparent 60%)}#rocc-rental-root .quote-layout{grid-template-columns:1fr 1.2fr;gap:30px}#rocc-rental-root .quote-card{padding:25px}#rocc-rental-root .quote-intro h2{font-size:2.7rem}#rocc-rental-root .hero-bottom{gap:34px}#rocc-rental-root .hero-bottom strong{font-size:.9rem}#rocc-rental-root .section-top{grid-template-columns:1fr;gap:24px}#rocc-rental-root .section-top>p{justify-self:start;max-width:550px}#rocc-rental-root .operation-panel{grid-template-columns:1.2fr 1fr}#rocc-rental-root .operation-label{grid-column:1/-1;padding:0}#rocc-rental-root .equipment-grid{gap:16px}#rocc-rental-root .equipment-body{padding:20px}#rocc-rental-root .equipment-body>p:not(.equipment-type){min-height:150px}#rocc-rental-root .equipment-card h3{font-size:1.18rem}#rocc-rental-root .equipment-image{aspect-ratio:1}#rocc-rental-root .conditions-layout{gap:45px}#rocc-rental-root .conditions-intro h2{font-size:2.8rem}#rocc-rental-root .process-grid{gap:26px}#rocc-rental-root .proof-layout{gap:35px;grid-template-columns:1fr 1.1fr}#rocc-rental-root .proof-copy h2{font-size:2.7rem}#rocc-rental-root blockquote{font-size:1.05rem}#rocc-rental-root .faq-layout{grid-template-columns:.7fr 1.3fr;gap:38px}#rocc-rental-root .closing-layout{align-items:flex-start;flex-direction:column;gap:25px}#rocc-rental-root .footer-grid{gap:35px}#rocc-rental-root .footer-bottom{flex-direction:column;gap:14px}}
+@media(max-width:720px){html{scroll-padding-top:90px}#rocc-rental-root .container{width:calc(100% - 40px)}#rocc-rental-root .section-pad{padding:64px 0}#rocc-rental-root h2{font-size:clamp(2rem,8vw,3rem)}#rocc-rental-root .eyebrow{font-size:.7rem;letter-spacing:.15em;margin-bottom:17px}#rocc-rental-root .site-header{padding:10px 12px}#rocc-rental-root .nav-inner{min-height:61px;padding:8px 10px 8px 16px;gap:12px;border-radius:13px}#rocc-rental-root .brand,#rocc-rental-root .brand img{width:125px}#rocc-rental-root .nav-cta{display:none}#rocc-rental-root .hero{padding-top:131px;min-height:0}#rocc-rental-root h1{font-size:clamp(2rem,8.5vw,3.6rem);line-height:1.07;letter-spacing:-.04em}#rocc-rental-root h1 span{font-size:.88em}#rocc-rental-root .hero-description{font-size:.97rem;line-height:1.75;margin-top:23px;max-width:480px}#rocc-rental-root .hero-inner{min-height:0;display:block;padding-bottom:32px}#rocc-rental-root .hero-photo{object-position:66% center;opacity:.75}#rocc-rental-root .hero-shade{background:linear-gradient(90deg,#080809e8,#08080999),linear-gradient(0deg,#0b0b0c 5%,transparent 90%)}#rocc-rental-root .hero-actions{flex-wrap:wrap;gap:18px;margin-top:24px}#rocc-rental-root .hero-actions .btn{width:100%;max-width:380px;font-size:.84rem;min-height:55px}#rocc-rental-root .hero-actions .text-link{font-size:.81rem}#rocc-rental-root .hero-detail{font-size:.75rem;margin-top:20px}#rocc-rental-root .hero-bottom{gap:0;display:grid;grid-template-columns:1fr 1fr;padding:22px 0 26px}#rocc-rental-root .hero-bottom span{font-size:.68rem;line-height:1.5}#rocc-rental-root .hero-bottom strong{font-size:.8rem;line-height:1.5}#rocc-rental-root .hero-bottom span:last-child{display:none}#rocc-rental-root .red-ribbon>div{font-size:.7rem;gap:22px;justify-content:flex-start;min-height:46px;padding-inline:20px}#rocc-rental-root .quote-layout{grid-template-columns:1fr;gap:32px}#rocc-rental-root .quote-intro{padding-top:0}#rocc-rental-root .quote-intro h2{font-size:2.6rem}#rocc-rental-root .quote-intro h2 br:first-of-type{display:none}#rocc-rental-root .quote-intro>p:not(.eyebrow){max-width:550px;font-size:.9rem;margin-top:21px}#rocc-rental-root .quote-benefits{font-size:.84rem;margin:17px 0 0}#rocc-rental-root .quote-benefits li{padding:7px 0 7px 25px}#rocc-rental-root .help-block,#rocc-rental-root .quote-intro .phone-link{display:none}#rocc-rental-root .quote-card{padding:26px 22px;border-radius:14px}#rocc-rental-root .quote-card h3{font-size:1.16rem}#rocc-rental-root .field input,#rocc-rental-root .field select,#rocc-rental-root .field textarea{font-size:16px}#rocc-rental-root .field-row{gap:12px}#rocc-rental-root .field-row .field label{font-size:.75rem}#rocc-rental-root .field-row input,#rocc-rental-root .field-row select{padding-left:10px}#rocc-rental-root .field-row select{padding-right:26px;background-position:right 8px center}#rocc-rental-root .form-heading{font-size:.66rem}#rocc-rental-root .form-kicker{font-size:.66rem}#rocc-rental-root .stepper{font-size:.68rem;gap:8px;margin-bottom:26px}#rocc-rental-root .duration-options label span{font-size:.74rem;min-height:48px}#rocc-rental-root .form-actions{gap:15px}#rocc-rental-root .form-actions .btn{font-size:.75rem;min-height:53px}#rocc-rental-root .section-top{margin-bottom:28px;gap:22px}#rocc-rental-root .section-top>p{font-size:.91rem}#rocc-rental-root .operation-tabs{gap:0;justify-content:space-between;margin-top:25px}#rocc-rental-root .operation-tabs button{font-size:.7rem;max-width:32%;text-align:left;padding:15px 0;line-height:1.5}#rocc-rental-root .operation-panel{grid-template-columns:1fr;gap:22px;padding-top:26px}#rocc-rental-root .operation-panel h3{font-size:1.42rem}#rocc-rental-root .operation-label{font-size:.65rem}#rocc-rental-root .operation-data{border-left:2px solid var(--red);padding-left:19px}#rocc-rental-root .operation-panel p{font-size:.88rem}#rocc-rental-root .equipment-grid{grid-template-columns:1fr;gap:25px}#rocc-rental-root .equipment-image{aspect-ratio:1.45}#rocc-rental-root .equipment-body{padding:25px}#rocc-rental-root .equipment-card h3{font-size:1.6rem}#rocc-rental-root .equipment-body>p:not(.equipment-type){min-height:0;font-size:.9rem}#rocc-rental-root .equipment-body h3 br{display:none}#rocc-rental-root .specs{font-size:.75rem;padding:19px 0}#rocc-rental-root .equipment-card .btn{min-height:52px;font-size:.82rem}#rocc-rental-root .equipment-help{align-items:flex-start;flex-direction:column;gap:15px}#rocc-rental-root .equipment-help strong{font-size:.97rem}#rocc-rental-root .equipment-disclosure{font-size:.73rem}#rocc-rental-root .conditions-layout{grid-template-columns:1fr;gap:40px}#rocc-rental-root .conditions-intro h2{font-size:2.6rem}#rocc-rental-root .conditions-intro>p:not(.eyebrow){font-size:.92rem;max-width:550px;margin-top:22px}#rocc-rental-root .conditions-intro .btn{margin-top:22px;width:100%;font-size:.82rem}#rocc-rental-root .conditions-list article{gap:20px;padding:22px 0}#rocc-rental-root .conditions-list h3{font-size:1.03rem}#rocc-rental-root .conditions-list p{font-size:.88rem}#rocc-rental-root .process-grid{grid-template-columns:1fr;gap:27px;margin-top:33px}#rocc-rental-root .process-grid article{padding-top:25px;display:grid;grid-template-columns:40px 1fr;gap:0 20px}#rocc-rental-root .process-grid svg{grid-row:span 2;margin:0;width:30px;height:30px}#rocc-rental-root .process-grid h3{font-size:1.05rem}#rocc-rental-root .process-grid p{margin-top:10px;font-size:.89rem}#rocc-rental-root .proof-section{padding:60px 0}#rocc-rental-root .proof-layout{grid-template-columns:1fr;gap:36px}#rocc-rental-root .proof-layout figure{max-height:400px}#rocc-rental-root .proof-layout figure img{aspect-ratio:1.15;object-position:center 38%}#rocc-rental-root .proof-copy h2{font-size:2.6rem}#rocc-rental-root blockquote{font-size:1.14rem;margin-top:25px}#rocc-rental-root .faq-layout{grid-template-columns:1fr;gap:30px}#rocc-rental-root .faq-layout>div:first-child>p:not(.eyebrow){max-width:500px;font-size:.89rem;margin-top:20px}#rocc-rental-root .faq-list summary{font-size:.87rem;padding:21px 0;gap:18px}#rocc-rental-root .faq-list details>div{font-size:.87rem;padding-right:13px}#rocc-rental-root .closing-section{padding:48px 0}#rocc-rental-root .closing-section h2{font-size:2rem}#rocc-rental-root .closing-section .btn{width:100%;font-size:.8rem}#rocc-rental-root .closing-section p:not(.eyebrow){font-size:.87rem}#rocc-rental-root .footer-grid{grid-template-columns:1fr 1fr;gap:35px 23px;padding-bottom:33px}#rocc-rental-root .footer-grid>div:first-child{grid-column:1/-1}#rocc-rental-root .footer-grid>div>a:not(.footer-brand),#rocc-rental-root .footer-grid>div>span{font-size:.76rem;overflow-wrap:anywhere}#rocc-rental-root .footer-grid h3{font-size:.68rem}#rocc-rental-root .site-footer{padding:48px 0 120px}#rocc-rental-root .footer-bottom>div{gap:18px}#rocc-rental-root .footer-bottom{font-size:.65rem}#rocc-rental-root .floating-whatsapp{display:none}#rocc-rental-root .mobile-quote-bar{position:fixed;bottom:0;left:0;right:0;z-index:45;background:#0b0b0cf5;border-top:1px solid #ffffff29;backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:12px 20px max(12px,env(safe-area-inset-bottom));gap:24px;color:#fff}#rocc-rental-root .mobile-quote-bar strong{font-family:Poppins,Arial,sans-serif;font-size:.69rem;letter-spacing:.04em;display:block}#rocc-rental-root .mobile-quote-bar span{font-size:.7rem;color:#b0b0bb;display:block;margin-top:2px}#rocc-rental-root .mobile-quote-bar .btn{font-size:.8rem;min-height:45px;padding:13px 27px}#rocc-rental-root .mobile-quote-bar.is-hidden{display:none}#rocc-rental-root .selection-notice{bottom:90px;font-size:.75rem}}
+@media(max-width:370px){#rocc-rental-root .container{width:calc(100% - 32px)}#rocc-rental-root .quote-card{padding:23px 17px}#rocc-rental-root .field-row{grid-template-columns:1fr;gap:0}#rocc-rental-root .quote-intro h2{font-size:2.35rem}#rocc-rental-root .stepper{font-size:.63rem}#rocc-rental-root .duration-options label span{font-size:.69rem}#rocc-rental-root .form-kicker{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rocc-rental-root *,#rocc-rental-root *::before,#rocc-rental-root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep primary copy and form controls comfortable at every breakpoint. */
+/* Additional monthly-rental sections follow the same ROCCMACH type and color system. */
+#rocc-rental-root .monthly-section{background:#fff;border-top:1px solid #e3e3e7}
+#rocc-rental-root .monthly-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:50px}
+#rocc-rental-root .monthly-scenarios article{padding:26px 0 0;border-top:3px solid var(--red);display:flex;flex-direction:column;align-items:flex-start}
+#rocc-rental-root .monthly-scenarios svg{width:32px;height:32px;color:var(--red);margin-bottom:26px}
+#rocc-rental-root .scenario-label{font-family:Poppins,Arial,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#666671;line-height:1.6}
+#rocc-rental-root .monthly-scenarios h3{font-size:1.5rem;line-height:1.3;letter-spacing:-.035em;font-weight:800;margin-top:13px;max-width:300px}
+#rocc-rental-root .monthly-scenarios article>p:not(.scenario-label){font-size:1rem;color:#62626d;margin-top:18px;margin-bottom:25px}
+#rocc-rental-root .monthly-scenarios .text-link{margin-top:auto;font-size:.875rem}
+#rocc-rental-root .monthly-note{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;margin-top:44px;border-radius:12px;background:#f5f5f6;padding:25px 30px}
+#rocc-rental-root .monthly-note strong{font-family:Poppins,Arial,sans-serif;font-size:1rem;font-weight:700;line-height:1.5}
+#rocc-rental-root .monthly-note p{font-size:1rem;color:#64646e}
+#rocc-rental-root .guide-section{background:#fff}
+#rocc-rental-root .guide-layout{display:grid;grid-template-columns:1fr 1.04fr;gap:90px;align-items:start}
+#rocc-rental-root .guide-copy>p:not(.eyebrow){font-size:1rem;color:#63636e;margin-top:27px;max-width:440px}
+#rocc-rental-root .guide-principles{margin-top:30px}
+#rocc-rental-root .guide-principles>div{display:flex;gap:20px;align-items:flex-start;padding:18px 0;border-top:1px solid #e0e0e5}
+#rocc-rental-root .guide-principles svg{color:var(--red);margin-top:3px}
+#rocc-rental-root .guide-principles p{color:#63636e;font-size:1rem;line-height:1.65}
+#rocc-rental-root .guide-principles strong{display:block;color:#151519;font-family:Poppins,Arial,sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px}
+#rocc-rental-root .guide-copy .guide-assurance{border-left:3px solid var(--red);padding-left:18px;font-size:.875rem;margin-top:18px}
+#rocc-rental-root .guide-card{background:#f5f5f6;border:1px solid #dfdfe5;border-radius:18px;padding:32px;min-width:0}
+#rocc-rental-root .guide-card h3,#rocc-rental-root .fleet-planner h3{font-size:1.4rem;line-height:1.4;letter-spacing:-.035em;font-weight:800;margin-top:14px}
+#rocc-rental-root .guide-card-intro{font-size:1rem;color:#62626c;margin-top:10px}
+#rocc-rental-root .guide-environment{border:0;padding:0;margin:25px 0 0;min-width:0}
+#rocc-rental-root .guide-environment legend{font-size:.875rem;font-weight:700;margin-bottom:10px;color:#28282d}
+#rocc-rental-root .guide-environment>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#rocc-rental-root .guide-environment label{position:relative;cursor:pointer}
+#rocc-rental-root .guide-environment input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#rocc-rental-root .guide-environment span{display:flex;align-items:center;justify-content:center;min-height:47px;border:1px solid #cdCDD5;border-radius:8px;background:#fff;font-size:.875rem;font-weight:700;padding:10px 6px}
+#rocc-rental-root .guide-environment input:checked+span{border-color:var(--red);background:#fff0f0;color:#b42020;box-shadow:inset 0 0 0 1px var(--red)}
+#rocc-rental-root .guide-environment input:focus-visible+span{outline:3px solid #f1a349;outline-offset:3px}
+#rocc-rental-root .environment-hint{font-size:.875rem;color:#676771;line-height:1.6;margin:12px 0 16px;min-height:67px}
+#rocc-rental-root .guide-card>.btn,#rocc-rental-root .fleet-planner>.btn{width:100%;font-size:.875rem;margin-top:13px}
+#rocc-rental-root .guide-footnote{font-size:.8125rem;line-height:1.7;color:#73737e;margin-top:16px}
+#rocc-rental-root .attached-brief{padding:16px 18px;margin-top:20px;background:#f5f5f7;border-left:3px solid var(--red);border-radius:8px;font-size:.875rem}
+#rocc-rental-root .attached-brief>p{margin-top:6px;color:#62626c;white-space:pre-line;overflow-wrap:anywhere}
+#rocc-rental-root .attached-brief>div{display:flex;gap:24px;margin-top:10px}
+#rocc-rental-root .review-details dd{white-space:pre-line}
+#rocc-rental-root .fleet-section{background:#ededee}
+#rocc-rental-root .fleet-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:90px;align-items:start}
+#rocc-rental-root .fleet-copy>p:not(.eyebrow){color:#63636e;font-size:1rem;margin-top:27px;max-width:450px}
+#rocc-rental-root .fleet-points{list-style:none;padding:0;margin:30px 0 0}
+#rocc-rental-root .fleet-points li{padding:16px 0 16px 26px;border-top:1px solid #d4d4dc;position:relative}
+#rocc-rental-root .fleet-points li::before{content:'✓';position:absolute;left:0;color:var(--red);font-weight:700}
+#rocc-rental-root .fleet-points strong{display:block;font-size:1rem;font-family:Poppins,Arial,sans-serif;font-weight:700;line-height:1.5}
+#rocc-rental-root .fleet-points span{display:block;font-size:1rem;color:#64646e;margin-top:7px}
+#rocc-rental-root .fleet-planner{background:#fff;border:1px solid #dcdce2;border-top:4px solid var(--red);padding:30px 32px 32px;border-radius:16px;min-width:0;box-shadow:0 20px 65px #0b0b0c0b}
+#rocc-rental-root .fleet-planner .field-row{margin-top:20px}
+#rocc-rental-root .fleet-summary{background:#171719;color:#fff;border-radius:10px;padding:22px 24px;margin-top:24px}
+#rocc-rental-root .fleet-summary>span{font-family:Poppins,Arial,sans-serif;font-size:.75rem;letter-spacing:.1em;font-weight:700;color:#c2c2cb}
+#rocc-rental-root .fleet-summary>p:first-of-type{margin-top:12px}
+#rocc-rental-root .fleet-summary strong{display:block;font-family:Poppins,Arial,sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+#rocc-rental-root .fleet-summary>p>span{display:block;font-size:1rem;color:#e9e9ed;margin-top:4px}
+#rocc-rental-root .fleet-summary>p:last-child{font-size:.875rem;color:#b9b9c4;margin-top:16px;border-top:1px solid #ffffff25;padding-top:14px}
+#rocc-rental-root .delivery-section{background:#1a1a1d;color:#fff;border-bottom:1px solid #ffffff20}
+#rocc-rental-root .delivery-layout{display:grid;grid-template-columns:1fr 1.12fr;gap:90px;align-items:start}
+#rocc-rental-root .delivery-intro>p:not(.eyebrow){font-size:1rem;color:#c0c0ca;max-width:430px;margin-top:26px}
+#rocc-rental-root .delivery-progress{margin:32px 0 24px;max-width:420px}
+#rocc-rental-root .delivery-progress label{display:flex;justify-content:space-between;gap:20px;font-size:.875rem;color:#d3d3dc}
+#rocc-rental-root .delivery-progress strong{color:#fff}
+#rocc-rental-root .delivery-progress progress{appearance:none;border:0;display:block;width:100%;height:5px;border-radius:8px;overflow:hidden;background:#3b3b42;margin-top:12px;color:#ed5555;accent-color:#ed5555}
+#rocc-rental-root .delivery-progress progress::-webkit-progress-bar{background:#3b3b42;border-radius:8px}
+#rocc-rental-root .delivery-progress progress::-webkit-progress-value{background:#ed5555;border-radius:8px}
+#rocc-rental-root .delivery-progress progress::-moz-progress-bar{background:#ed5555;border-radius:8px}
+#rocc-rental-root .delivery-progress p{font-size:.875rem;color:#bdbdc8;margin-top:12px;min-height:47px}
+#rocc-rental-root .delivery-intro>.btn{font-size:.875rem}
+#rocc-rental-root .delivery-intro .checklist-feedback{font-size:.875rem;min-height:26px;margin-top:12px;color:#e1e1e7}
+#rocc-rental-root #checklist-copy-fallback{display:block;width:100%;padding:14px;border:1px solid #72727d;border-radius:8px;background:#27272c;color:#fff;font-size:.875rem;line-height:1.6;resize:vertical;margin-top:10px}
+#rocc-rental-root .delivery-checklist>label{display:flex;gap:20px;align-items:flex-start;cursor:pointer;padding:25px 0;border-bottom:1px solid #ffffff25;position:relative}
+#rocc-rental-root .delivery-checklist>label:first-child{border-top:1px solid #ffffff25}
+#rocc-rental-root .delivery-checklist input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+#rocc-rental-root .delivery-check-icon{width:28px;height:28px;border:1px solid #838390;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:3px;transition:background .2s,border-color .2s}
+#rocc-rental-root .delivery-check-icon svg{width:18px;height:18px;opacity:0;stroke-width:2.4}
+#rocc-rental-root .delivery-checklist input:checked+.delivery-check-icon{background:var(--red);border-color:var(--red)}
+#rocc-rental-root .delivery-checklist input:checked+.delivery-check-icon svg{opacity:1}
+#rocc-rental-root .delivery-checklist input:focus-visible+.delivery-check-icon{outline:3px solid #f1a349;outline-offset:5px}
+#rocc-rental-root .delivery-checklist strong{display:block;font-family:Poppins,Arial,sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+#rocc-rental-root .delivery-checklist>label>span:last-child>span{display:block;color:#bdbdc7;font-size:1rem;line-height:1.7;margin-top:8px}
+#rocc-rental-root .delivery-note{font-size:.8125rem;color:#ababba;line-height:1.75;margin-top:23px}
+@media(max-width:1100px){#rocc-rental-root .guide-layout,#rocc-rental-root .fleet-layout,#rocc-rental-root .delivery-layout{gap:45px}#rocc-rental-root .monthly-scenarios{gap:26px}#rocc-rental-root .guide-card,#rocc-rental-root .fleet-planner{padding:26px}#rocc-rental-root .guide-card .field-row{grid-template-columns:1fr;gap:0}}
+@media(max-width:900px){#rocc-rental-root .monthly-scenarios{gap:22px}#rocc-rental-root .monthly-scenarios h3{font-size:1.3rem}#rocc-rental-root .monthly-note{grid-template-columns:1fr;gap:10px}#rocc-rental-root .guide-layout,#rocc-rental-root .fleet-layout,#rocc-rental-root .delivery-layout{gap:35px;grid-template-columns:1fr 1fr}#rocc-rental-root .fleet-planner .field-row{grid-template-columns:1fr;gap:0}#rocc-rental-root .fleet-copy h2,#rocc-rental-root .delivery-intro h2{font-size:2.5rem}#rocc-rental-root .environment-hint{min-height:0}}
+@media(max-width:720px){#rocc-rental-root .monthly-scenarios{grid-template-columns:1fr;gap:32px;margin-top:32px}#rocc-rental-root .monthly-scenarios article{position:relative;padding-left:52px;border-top:1px solid #d9d9e0;padding-top:25px}#rocc-rental-root .monthly-scenarios svg{position:absolute;left:0;top:28px;width:30px;height:30px;margin:0}#rocc-rental-root .monthly-scenarios h3{font-size:1.35rem;max-width:none}#rocc-rental-root .monthly-scenarios article>p:not(.scenario-label){margin:14px 0 18px}#rocc-rental-root .scenario-label{font-size:.75rem;letter-spacing:.075em}#rocc-rental-root .monthly-note{padding:22px;margin-top:35px}#rocc-rental-root .guide-layout,#rocc-rental-root .fleet-layout,#rocc-rental-root .delivery-layout{grid-template-columns:1fr;gap:36px}#rocc-rental-root .guide-copy>p:not(.eyebrow),#rocc-rental-root .fleet-copy>p:not(.eyebrow),#rocc-rental-root .delivery-intro>p:not(.eyebrow){max-width:550px}#rocc-rental-root .guide-card,#rocc-rental-root .fleet-planner{padding:26px 22px}#rocc-rental-root .guide-card h3,#rocc-rental-root .fleet-planner h3{font-size:1.3rem}#rocc-rental-root .guide-card .field-row{grid-template-columns:1fr}#rocc-rental-root .guide-principles{margin-top:26px}#rocc-rental-root .guide-footnote{font-size:.8125rem}#rocc-rental-root .fleet-copy h2,#rocc-rental-root .delivery-intro h2{font-size:clamp(2rem,8vw,3rem)}#rocc-rental-root .fleet-planner .field-row{grid-template-columns:.8fr 1.2fr;gap:12px}#rocc-rental-root .fleet-summary{padding:20px}#rocc-rental-root .delivery-progress{max-width:none;margin-top:26px}#rocc-rental-root .delivery-progress p{min-height:0}#rocc-rental-root .delivery-intro>.btn{width:100%}#rocc-rental-root .delivery-checklist>label{gap:16px;padding:23px 0}#rocc-rental-root .delivery-checklist strong{font-size:1.08rem}#rocc-rental-root .delivery-layout{gap:20px}}
+@media(max-width:370px){#rocc-rental-root .fleet-planner .field-row{grid-template-columns:1fr;gap:0}#rocc-rental-root .guide-card,#rocc-rental-root .fleet-planner{padding:23px 18px}#rocc-rental-root .monthly-scenarios article{padding-left:44px}}
+#rocc-rental-root .section-top>p,#rocc-rental-root .operation-panel p,#rocc-rental-root .equipment-body>p:not(.equipment-type),#rocc-rental-root .conditions-list p,#rocc-rental-root .process-grid p,#rocc-rental-root .faq-list details>div,#rocc-rental-root .form-description,#rocc-rental-root .short-notice>p:not(.microcopy){font-size:1rem}
+#rocc-rental-root .field label,#rocc-rental-root .field-row .field label,#rocc-rental-root .duration-options label span,#rocc-rental-root .privacy-check,#rocc-rental-root .stepper,#rocc-rental-root .review-details>div,#rocc-rental-root .back-step,#rocc-rental-root .more-details summary,#rocc-rental-root .message-details summary{font-size:.875rem}
+#rocc-rental-root .desktop-nav a,#rocc-rental-root .nav-cta,#rocc-rental-root .equipment-card .btn,#rocc-rental-root .form-actions .btn,#rocc-rental-root .short-notice .btn,#rocc-rental-root .footer-grid>div>a:not(.footer-brand),#rocc-rental-root .footer-grid>div>span{font-size:.875rem}
+#rocc-rental-root .image-tag,#rocc-rental-root .proof-layout figcaption,#rocc-rental-root .form-kicker,#rocc-rental-root .form-heading,#rocc-rental-root .equipment-type,#rocc-rental-root .operation-label{font-size:.75rem}
+@media(max-width:720px){#rocc-rental-root .quote-intro h2 br:first-of-type,#rocc-rental-root .equipment-body h3 br{display:initial}#rocc-rental-root .operation-tabs button{font-size:.875rem}#rocc-rental-root .quote-intro>p:not(.eyebrow){font-size:1rem}#rocc-rental-root .form-actions .btn{padding-inline:10px;font-size:.82rem}#rocc-rental-root .review-details>div{grid-template-columns:90px 1fr}#rocc-rental-root .footer-grid{grid-template-columns:1fr}#rocc-rental-root .footer-grid>div:first-child{grid-column:auto}}
