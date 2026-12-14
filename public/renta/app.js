@@ -6,6 +6,8 @@
   const $ = selector => root.querySelector(selector);
   const $$ = selector => [...root.querySelectorAll(selector)];
   const form = $('#rental-form');
+  const whatsappLink = $('#whatsapp-send');
+  const whatsappUrl = whatsappLink.href;
   const card = $('.quote-card');
   const error = $('#form-error');
   let step = 1;
@@ -62,6 +64,18 @@
     $('#monthly-fields').hidden = isShort();
     if(isShort()) track('rental_short_request_selected');
   }
+  function syncIndustry() {
+    const other = form.elements.industry.value === 'Otra';
+    $('#other-industry-field').hidden = !other;
+    form.elements.other_industry.disabled = !other;
+    form.elements.other_industry.required = other;
+  }
+  form.elements.industry.addEventListener('change', () => {
+    syncIndustry();
+    clearError();
+  });
+  syncIndustry();
+  window.addEventListener('pageshow', syncIndustry);
   function validateCurrent() {
     clearError();
     if(step === 1) {
@@ -70,7 +84,13 @@
     }
     const controls = [...$(`[data-step="${step}"]`).querySelectorAll('input,select,textarea')];
     for(const control of controls) {
-      if(control.type === 'radio') continue;
+      if(control.type === 'radio' || control.disabled) continue;
+      if(control.name === 'industry' && !control.value) {
+        showError('Selecciona el giro de tu empresa.', control);return false;
+      }
+      if(control.name === 'other_industry' && control.value.trim().length < 2) {
+        showError('Escribe a qué se dedica tu empresa para continuar.', control);return false;
+      }
       if(control.required && ((control.type === 'checkbox' && !control.checked) || (control.type !== 'checkbox' && !control.value.trim()))) {
         showError(control.type === 'checkbox' ? 'Revisa el Aviso de Privacidad y confirma que aceptas ser contactado.' : 'Completa los campos marcados con asterisco para continuar.',control);return false;
       }
@@ -109,10 +129,11 @@
     if(!form.elements.duration.value || isShort()) {setStep(1);durationChanged();showError('Selecciona un plazo mensual para esta solicitud.');return;}
     const data = Object.fromEntries(new FormData(form));
     Object.keys(data).forEach(key=>data[key]=String(data[key]).trim());
+    const industry = data.industry === 'Otra' ? data.other_industry : data.industry;
     const date = data.start ? new Date(`${data.start}T12:00:00`).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}) : 'Por definir';
     const lines = [
       'Hola ROCCMACH, quiero cotizar renta mensual de montacargas para mi empresa.',
-      '',`Empresa: ${data.company}`,`Municipio: ${data.municipality}`,`Plazo: ${data.duration}`,`Equipo: ${data.equipment}`,`Cantidad: ${data.quantity}`,`Capacidad aproximada: ${data.capacity}`,`Lugar de uso: ${data.use}`,`Inicio estimado: ${date}`,
+      '',`Empresa: ${data.company}`,`Giro de la empresa: ${industry}`,`Municipio: ${data.municipality}`,`Plazo: ${data.duration}`,`Equipo: ${data.equipment}`,`Cantidad: ${data.quantity}`,`Capacidad aproximada: ${data.capacity}`,...(data.use?[`Operación: ${data.use}`]:[]),`Inicio estimado: ${date}`,
       ...(data.height?[`Altura: ${data.height}`]:[]),...(data.shifts?[`Horas / turnos: ${data.shifts}`]:[]),`Operador: ${data.operator||'Por definir'}`,...(data.notes?[`Detalles: ${data.notes}`]:[]),
       ...(data.fleet_brief?['',`Planeación de unidades: ${data.fleet_brief}`]:[]),...(data.guide_brief?['','Guía de operación:',data.guide_brief]:[]),
       '',`Contacto: ${data.contact}`,`Teléfono: ${data.phone}`,...(data.email?[`Correo: ${data.email}`]:[]),
@@ -120,11 +141,11 @@
       '','Quedo pendiente de la disponibilidad y de las condiciones de la cotización.'
     ];
     message=lines.join('\n');
-    const summary=[['Empresa',data.company],['Municipio',data.municipality],['Plazo',data.duration],['Equipo',`${data.quantity} × ${data.equipment}`],['Capacidad',data.capacity],['Inicio',date],...(data.fleet_brief?[['Planeación',data.fleet_brief]]:[]),...(data.guide_brief?[['Guía',data.guide_brief]]:[]),['Contacto',`${data.contact} · ${data.phone}`]];
+    const summary=[['Empresa',data.company],['Giro de la empresa',industry],...(data.use?[['Operación',data.use]]:[]),['Municipio',data.municipality],['Plazo',data.duration],['Equipo',`${data.quantity} × ${data.equipment}`],['Capacidad',data.capacity],['Inicio',date],...(data.fleet_brief?[['Planeación',data.fleet_brief]]:[]),...(data.guide_brief?[['Guía',data.guide_brief]]:[]),['Contacto',`${data.contact} · ${data.phone}`]];
     const dl=$('#review-details');dl.replaceChildren();
     summary.forEach(([key,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);dl.append(row);});
     $('#message-preview').textContent=message;
-    $('#whatsapp-send').href=`https://wa.me/523317024727?text=${encodeURIComponent(message)}`;
+    whatsappLink.href=`${whatsappUrl}?text=${encodeURIComponent(message)}`;
     form.hidden=true;$('#quote-review').hidden=false;$('#step-count').textContent='Revisión';
     $$('.stepper li').forEach(el=>{el.removeAttribute('aria-current');el.classList.add('done');});
     track('rental_quote_review',{duration:data.duration,equipment_type:data.equipment});
@@ -136,7 +157,7 @@
     try {await navigator.clipboard.writeText(message);$('#copy-feedback').textContent='Mensaje copiado. Puedes pegarlo en tu conversación con ROCCMACH.';}
     catch {$('#copy-feedback').textContent='Abre «Ver el mensaje completo» para seleccionarlo y copiarlo.';$('.message-details').open=true;}
   });
-  $('#whatsapp-send').addEventListener('click',()=>track('rental_whatsapp_open',{request_type:'monthly',duration:form.elements.duration.value}));
+  whatsappLink.addEventListener('click',()=>track('rental_whatsapp_open',{request_type:'monthly',duration:form.elements.duration.value}));
   $('#short-contact').addEventListener('click',()=>track('rental_whatsapp_open',{request_type:'short'}));
   $$('[data-event]').forEach(el=>el.addEventListener('click',()=>track(el.dataset.event,{placement:'rental_landing'})));
   $$('[data-cta]').forEach(el=>el.addEventListener('click',()=>track('rental_quote_cta',{placement:el.dataset.cta})));
@@ -148,7 +169,17 @@
     track('rental_selection',{selection_type:field,selection_value:value});
   }
   $$('.equipment-cta').forEach(button=>button.addEventListener('click',()=>selectAndQuote('equipment',button.dataset.equipment,'Equipo seleccionado')));
-  $$('.use-cta').forEach(button=>button.addEventListener('click',()=>selectAndQuote('use',button.dataset.use,'Operación seleccionada')));
+  // A warehouse, plant or distribution center can belong to any industry.
+  $$('.use-cta').forEach(button=>button.addEventListener('click',()=>{
+    selectAndQuote('use',button.dataset.use,'Operación seleccionada');
+    $('#attached-use-text').textContent=button.dataset.use;
+    $('#attached-use').hidden=false;
+  }));
+  $('#remove-use').addEventListener('click',()=>{
+    form.elements.use.value='';
+    $('#attached-use').hidden=true;
+    notify('Operación retirada de la solicitud.');
+  });
   // Optional planning tools add context without replacing company, contact, or free-form notes.
   const guide=$('#equipment-guide');
   const environmentHints={
