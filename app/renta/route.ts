@@ -3,6 +3,12 @@
 // El contenedor GTM existente solo se carga en el dominio oficial.
 export const dynamic = 'force-static';
 
+// Contacto de renta. WhatsApp conserva el prefijo móvil 1 de México.
+const rentalPhone = '33 1958 5432';
+const digits = rentalPhone.replaceAll(' ', '');
+const phoneUrl = 'tel:+52' + digits;
+const whatsappUrl = 'https://wa.me/521' + digits;
+
 const html = `<!doctype html>
 <html lang="es-MX">
 <head>
@@ -23,7 +29,7 @@ const html = `<!doctype html>
   <link rel="preload" href="/renta/assets/hero-roccmach.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/renta/assets/fonts.css">
   <link rel="stylesheet" href="/renta/styles.css">
-  <script defer src="/renta/app.js"></script>
+  <script defer src="/renta/app.js?v=giro1"></script>
   <script>
   if (['www.roccmach.com','roccmach.com'].includes(location.hostname)) {
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -75,7 +81,7 @@ const html = `<!doctype html>
           <p>Cuéntanos qué necesita tu operación. Preparamos una solicitud clara para que nuestro equipo revise disponibilidad y condiciones contigo.</p>
           <ul class="quote-benefits"><li>Renta desde un mes para empresas.</li><li>Opciones según capacidad y tipo de trabajo.</li><li>Atención personalizada por WhatsApp.</li></ul>
           <div class="help-block"><span>¿No sabes qué equipo elegir?</span><p>Selecciona «Necesito asesoría». El peso, la altura y el espacio de trabajo nos ayudan a orientarte.</p></div>
-          <a class="phone-link" href="tel:+523317024727" data-event="phone_click"><svg aria-hidden="true"><use href="#icon-phone"/></svg>33 1702 4727</a>
+          <a class="phone-link" href="${phoneUrl}" data-event="phone_click"><svg aria-hidden="true"><use href="#icon-phone"/></svg>${rentalPhone}</a>
         </div>
         <div class="quote-card">
           <div class="form-heading"><span class="form-kicker">TU SOLICITUD DE RENTA</span><span id="step-count">Paso 1 de 3</span></div>
@@ -91,7 +97,7 @@ const html = `<!doctype html>
                 <label><input type="radio" name="duration" value="Más de 6 meses"><span>Más de 6 meses</span></label>
                 <label class="short-option"><input type="radio" name="duration" value="Menos de un mes"><span>Menos de un mes</span></label>
               </div></fieldset>
-              <div class="short-notice" id="short-notice" hidden role="status"><h4>Tu solicitud requiere otra modalidad</h4><p>Esta página está dedicada a rentas de un mes o más. Para un servicio por día, semana o una maniobra, consulta la atención general y revisaremos si podemos ayudarte.</p><a id="short-contact" class="btn btn-dark" href="https://wa.me/523317024727?text=Hola%20ROCCMACH%2C%20mi%20consulta%20es%20por%20un%20servicio%20menor%20a%20un%20mes.%20Quiero%20revisar%20si%20pueden%20ayudarme." target="_blank" rel="noopener noreferrer">Consultar otra modalidad</a><p class="microcopy">Se abrirá WhatsApp. Tú decides cuándo enviar el mensaje.</p></div>
+              <div class="short-notice" id="short-notice" hidden role="status"><h4>Tu solicitud requiere otra modalidad</h4><p>Esta página está dedicada a rentas de un mes o más. Para un servicio por día, semana o una maniobra, escríbenos para revisar si podemos ayudarte.</p><a id="short-contact" class="btn btn-dark" href="${whatsappUrl}?text=Hola%20ROCCMACH%2C%20mi%20consulta%20es%20por%20un%20servicio%20menor%20a%20un%20mes.%20Quiero%20revisar%20si%20pueden%20ayudarme." target="_blank" rel="noopener noreferrer">Consultar otra modalidad</a><p class="microcopy">Se abrirá WhatsApp. Tú decides cuándo enviar el mensaje.</p></div>
               <div id="monthly-fields">
                 <div class="field"><label for="company">Nombre de la empresa <span>*</span></label><input id="company" name="company" autocomplete="organization" maxlength="100" placeholder="¿Para qué empresa será la renta?" required></div>
                 <div class="field"><label for="municipality">Municipio donde operará el equipo <span>*</span></label><input id="municipality" name="municipality" autocomplete="address-level2" list="municipalities" maxlength="100" placeholder="Ej. Guadalajara, Jalisco" required aria-describedby="coverage-help"><datalist id="municipalities"><option value="Guadalajara, Jalisco"><option value="Zapopan, Jalisco"><option value="San Pedro Tlaquepaque, Jalisco"><option value="Tonalá, Jalisco"><option value="Tlajomulco de Zúñiga, Jalisco"><option value="El Salto, Jalisco"></datalist><p class="field-help" id="coverage-help">Confirmaremos cobertura y traslado según la ubicación de tu operación.</p></div>
@@ -102,7 +108,32 @@ const html = `<!doctype html>
               <h3>Cuéntanos cómo lo vas a usar</h3><p class="form-description">Si no conoces alguna especificación, podemos orientarte.</p>
               <div class="field"><label for="equipment">Tipo de equipo <span>*</span></label><select id="equipment" name="equipment" required><option value="">Selecciona una opción</option><option>Montacargas de combustión</option><option>Montacargas eléctrico</option><option>Apilador eléctrico</option><option>Necesito asesoría</option></select></div>
               <div class="field-row"><div class="field"><label for="quantity">Cantidad de equipos <span>*</span></label><input id="quantity" name="quantity" type="number" min="1" max="100" step="1" inputmode="numeric" value="1" required></div><div class="field"><label for="capacity">Capacidad aproximada <span>*</span></label><select id="capacity" name="capacity" required><option value="">Selecciona</option><option>Hasta 1.5 toneladas</option><option>Más de 1.5 a 3 toneladas</option><option>Más de 3 a 5 toneladas</option><option>Más de 5 toneladas</option><option>Necesito asesoría</option></select></div></div>
-              <div class="field-row"><div class="field"><label for="use">Lugar de uso <span>*</span></label><select id="use" name="use" required><option value="">Selecciona</option><option>Almacén</option><option>Planta industrial</option><option>Centro de distribución</option><option>Otro uso empresarial</option></select></div><div class="field"><label for="start">Inicio estimado <span class="optional">Opcional</span></label><input id="start" name="start" type="date" aria-describedby="date-help"><p class="field-help" id="date-help">Si aún no tienes fecha, déjalo vacío.</p></div></div>
+              <div class="field">
+                <label for="industry">Giro de la empresa <span>*</span></label>
+                <select id="industry" name="industry" required>
+                  <option value="">Selecciona el giro</option>
+                  <option>Empresa constructora</option>
+                  <option>Almacén de materiales</option>
+                  <option>Maderera</option>
+                  <option>Metalúrgica</option>
+                  <option>Farmacéutica</option>
+                  <option>Ferretera</option>
+                  <option>Alimenticia</option>
+                  <option>Frigorífica</option>
+                  <option>Mercado de abastos</option>
+                  <option>Otra</option>
+                </select>
+              </div>
+              <div class="field" id="other-industry-field" hidden>
+                <label for="other-industry">¿A qué se dedica tu empresa? <span>*</span></label>
+                <input id="other-industry" name="other_industry" type="text" maxlength="100" placeholder="Ej. Fabricación de envases de vidrio" disabled>
+              </div>
+              <div class="field"><label for="start">Inicio estimado <span class="optional">Opcional</span></label><input id="start" name="start" type="date" aria-describedby="date-help"><p class="field-help" id="date-help">Si aún no tienes fecha, déjalo vacío.</p></div>
+              <div class="attached-brief" id="attached-use" hidden>
+                <strong>Operación seleccionada</strong><p id="attached-use-text"></p>
+                <div><button id="remove-use" class="back-step" type="button">Quitar operación</button></div>
+              </div>
+              <input type="hidden" name="use" value="">
               <div class="attached-brief" id="attached-fleet" hidden><strong>Planeación de tus unidades</strong><p id="attached-fleet-text"></p><div><a href="#planea-tu-renta" class="back-step">Editar planeación</a><button id="remove-fleet" class="back-step" type="button">Quitar detalle</button></div></div>
               <div class="attached-brief" id="attached-guide" hidden><strong>Tu guía de operación está añadida</strong><p id="attached-guide-text"></p><div><a href="#guia-equipo" class="back-step">Editar guía</a><button id="remove-guide" class="back-step" type="button">Quitar guía</button></div></div>
               <input type="hidden" name="guide_brief" value="">
@@ -125,11 +156,11 @@ const html = `<!doctype html>
             <div class="review-icon"><svg aria-hidden="true"><use href="#icon-check"/></svg></div><h3>Tu solicitud está lista</h3><p class="form-description">Revisa los datos y continúa por WhatsApp para enviarlos a ROCCMACH.</p>
             <dl id="review-details" class="review-details"></dl>
             <details class="message-details"><summary>Ver el mensaje completo</summary><pre id="message-preview"></pre></details>
-            <a id="whatsapp-send" class="btn btn-green" href="https://wa.me/523317024727" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir WhatsApp</a>
+            <a id="whatsapp-send" class="btn btn-green" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir WhatsApp</a>
             <p class="microcopy">Tu solicitud aún no se ha enviado. Al abrir WhatsApp podrás revisar y enviar el mensaje.</p>
             <div class="review-actions"><button id="edit-quote" class="back-step" type="button">Editar solicitud</button><button id="copy-message" class="back-step" type="button">Copiar mensaje</button></div><p id="copy-feedback" role="status" class="field-help"></p>
           </div>
-          <noscript><p class="noscript-message">Para utilizar la cotización guiada, activa JavaScript. También puedes llamar al <a href="tel:+523317024727">33 1702 4727</a> y compartir empresa, municipio, plazo y capacidad requerida.</p></noscript>
+          <noscript><p class="noscript-message">Para utilizar la cotización guiada, activa JavaScript. También puedes llamar al <a href="${phoneUrl}">${rentalPhone}</a> y compartir empresa, giro, municipio, plazo y capacidad requerida.</p></noscript>
           <div class="form-bottom"><svg aria-hidden="true"><use href="#icon-lock"/></svg><span>Cotización personalizada · Sujeta a disponibilidad</span></div>
         </div>
       </div>
@@ -239,7 +270,7 @@ const html = `<!doctype html>
     <section class="closing-section"><div class="container closing-layout"><div><p class="eyebrow">El siguiente paso es tuyo</p><h2>DALE A TU OPERACIÓN<br>EL EQUIPO QUE NECESITA.</h2><p>Renta de montacargas desde un mes para empresas.</p></div><a class="btn btn-white" href="#cotizar" data-cta="closing">Cotizar renta mensual</a></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a href="#inicio" class="footer-brand" aria-label="Volver al inicio"><img src="/renta/assets/logo-roccmach.png" width="225" height="65" alt="ROCCMACH · Maquinaria Industrial" loading="lazy"></a><p>Maquinaria industrial.<br>Atención para tu operación empresarial.</p></div><div><h3>RENTA MENSUAL</h3><a href="#equipos">Tipos de equipo</a><a href="#guia-equipo">Guía de operación</a><a href="#planea-tu-renta">Planea tu renta</a><a href="#prepara-la-entrega">Prepara la entrega</a><a href="#condiciones">Condiciones de renta</a><a href="#preguntas">Preguntas frecuentes</a><a href="#cotizar">Solicitar cotización</a></div><div><h3>HABLEMOS</h3><a href="tel:+523317024727" data-event="phone_click">+52 33 1702 4727</a><a href="mailto:contacto@roccmach.com">contacto@roccmach.com</a><span>Guadalajara, Jalisco · México</span><a href="https://www.roccmach.com/" target="_blank" rel="noopener noreferrer">Conoce ROCCMACH</a></div></div><div class="footer-bottom"><span>© 2026 ROCCMACH Maquinaria Industrial.</span><div><a href="https://www.roccmach.com/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a><a href="https://www.roccmach.com/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></div></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a href="#inicio" class="footer-brand" aria-label="Volver al inicio"><img src="/renta/assets/logo-roccmach.png" width="225" height="65" alt="ROCCMACH · Maquinaria Industrial" loading="lazy"></a><p>Maquinaria industrial.<br>Atención para tu operación empresarial.</p></div><div><h3>RENTA MENSUAL</h3><a href="#equipos">Tipos de equipo</a><a href="#guia-equipo">Guía de operación</a><a href="#planea-tu-renta">Planea tu renta</a><a href="#prepara-la-entrega">Prepara la entrega</a><a href="#condiciones">Condiciones de renta</a><a href="#preguntas">Preguntas frecuentes</a><a href="#cotizar">Solicitar cotización</a></div><div><h3>HABLEMOS</h3><a href="${phoneUrl}" data-event="phone_click">+52 ${rentalPhone}</a><a href="mailto:contacto@roccmach.com">contacto@roccmach.com</a><span>Guadalajara, Jalisco · México</span><a href="https://www.roccmach.com/" target="_blank" rel="noopener noreferrer">Conoce ROCCMACH</a></div></div><div class="footer-bottom"><span>© 2026 ROCCMACH Maquinaria Industrial.</span><div><a href="https://www.roccmach.com/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a><a href="https://www.roccmach.com/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></div></div></div></footer>
   <a href="#cotizar" class="floating-whatsapp" aria-label="Preparar cotización mensual por WhatsApp" data-cta="floating"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg><span>Cotizar por WhatsApp</span></a>
   <div class="mobile-quote-bar"><div><strong>RENTA MENSUAL</strong><span>Para tu empresa</span></div><a href="#cotizar" class="btn btn-red" data-cta="mobile">Cotizar</a></div>
   <div id="selection-notice" class="selection-notice" role="status" hidden></div>
