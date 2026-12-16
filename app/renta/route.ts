@@ -32,7 +32,7 @@ const html = `<!doctype html>
   <link rel="preload" href="/renta/assets/flotilla-roccmach.jpeg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/renta/assets/fonts.css">
   <link rel="stylesheet" href="/renta/styles.css?v=yale1">
-  <script defer src="/renta/app.js?v=giro1"></script>
+  <script defer src="/renta/app.js?v=ads1"></script>
   <script>
   if (['www.roccmach.com','roccmach.com'].includes(location.hostname)) {
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -167,7 +167,7 @@ const html = `<!doctype html>
             <div class="review-icon"><svg aria-hidden="true"><use href="#icon-check"/></svg></div><h3>Tu solicitud está lista</h3><p class="form-description">Revisa los datos y continúa por WhatsApp para enviarlos a ROCCMACH.</p>
             <dl id="review-details" class="review-details"></dl>
             <details class="message-details"><summary>Ver el mensaje completo</summary><pre id="message-preview"></pre></details>
-            <a id="whatsapp-send" class="btn btn-green" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir WhatsApp</a>
+            <button id="whatsapp-send" class="btn btn-green" type="button" data-whatsapp-url="${whatsappUrl}"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir WhatsApp</button>
             <p class="microcopy">Tu solicitud aún no se ha enviado. Al abrir WhatsApp podrás revisar y enviar el mensaje.</p>
             <div class="review-actions"><button id="edit-quote" class="back-step" type="button">Editar solicitud</button><button id="copy-message" class="back-step" type="button">Copiar mensaje</button></div><p id="copy-feedback" role="status" class="field-help"></p>
           </div>
