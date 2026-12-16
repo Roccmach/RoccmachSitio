@@ -6,8 +6,15 @@
   const $ = selector => root.querySelector(selector);
   const $$ = selector => [...root.querySelectorAll(selector)];
   const form = $('#rental-form');
-  const whatsappLink = $('#whatsapp-send');
-  const whatsappUrl = whatsappLink.href;
+  const whatsappButton = $('#whatsapp-send');
+  const whatsappUrl = whatsappButton.dataset.whatsappUrl;
+  const review = $('#quote-review');
+  const isOfficial = location.protocol === 'https:' && ['www.roccmach.com','roccmach.com'].includes(location.hostname);
+  const monthlyTerms = new Map([
+    ['1 mes', '1m'], ['2 a 3 meses', '2_3m'], ['4 a 6 meses', '4_6m'], ['Más de 6 meses', '7m_plus']
+  ]);
+  let reviewedTerm = '';
+  let monthlyClickReported = false;
   const card = $('.quote-card');
   const error = $('#form-error');
   let step = 1;
@@ -20,10 +27,36 @@
     const value = query.get(key);
     if (value) attribution[key] = value.replace(/[\r\n<>]/g, '').slice(0,220);
   });
-  // Diagnostic events for the existing site container; no contact or free-text fields are included.
+  // Use the Google tag already loaded by GTM-57X9PQ9C. Never put form values or the
+  // WhatsApp URL in Analytics. Keep the original dataLayer events for diagnostics.
+  function googleTag() {
+    (window.dataLayer = window.dataLayer || []).push(arguments);
+  }
+  function measure(eventName, fields = {}) {
+    if (!isOfficial) return;
+    try {
+      googleTag('event', eventName, {send_to:'G-481MRG4Z9S', landing:'renta_mensual', ...fields});
+    } catch { /* Tracking must never prevent a customer from reaching sales. */ }
+  }
   function track(event, detail = {}) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event, landing:'renta_mensual', ...detail});
+    try {
+      (window.dataLayer = window.dataLayer || []).push({event, landing:'renta_mensual', ...detail});
+    } catch { /* Continue the form if the tag layer is unavailable. */ }
+    switch (event) {
+      case 'rental_form_start':
+      case 'rental_short_request_selected':
+        measure(event);
+        break;
+      case 'rental_form_step':
+        measure(event, {form_step:detail.step});
+        break;
+      case 'rental_quote_review':
+        measure(event, {rental_term:monthlyTerms.get(detail.duration)});
+        break;
+      case 'phone_click':
+        measure('rental_phone_click');
+        break;
+    }
   }
   function clearError() {
     error.hidden = true;
@@ -43,7 +76,8 @@
     step = number;
     clearError();
     form.hidden = false;
-    $('#quote-review').hidden = true;
+    review.hidden = true;
+    reviewedTerm = '';
     $$('.form-step').forEach(el => el.hidden = Number(el.dataset.step) !== number);
     $$('.stepper li').forEach((el,i) => {
       el.classList.toggle('done', i+1 < number);
@@ -124,9 +158,9 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     // Pressing Enter on an earlier step advances that step instead of bypassing qualification.
-    if(step < 3) {if(validateCurrent()) setStep(step+1);return;}
+    if(step < 3) {if(validateCurrent()) {track('rental_form_step',{step:step+1});setStep(step+1);}return;}
     if(!validateCurrent()) return;
-    if(!form.elements.duration.value || isShort()) {setStep(1);durationChanged();showError('Selecciona un plazo mensual para esta solicitud.');return;}
+    if(!monthlyTerms.has(form.elements.duration.value)) {setStep(1);durationChanged();showError('Selecciona un plazo mensual para esta solicitud.');return;}
     const data = Object.fromEntries(new FormData(form));
     Object.keys(data).forEach(key=>data[key]=String(data[key]).trim());
     const industry = data.industry === 'Otra' ? data.other_industry : data.industry;
@@ -145,8 +179,8 @@
     const dl=$('#review-details');dl.replaceChildren();
     summary.forEach(([key,value])=>{const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);dl.append(row);});
     $('#message-preview').textContent=message;
-    whatsappLink.href=`${whatsappUrl}?text=${encodeURIComponent(message)}`;
-    form.hidden=true;$('#quote-review').hidden=false;$('#step-count').textContent='Revisión';
+    reviewedTerm=monthlyTerms.get(data.duration);
+    form.hidden=true;review.hidden=false;$('#step-count').textContent='Revisión';
     $$('.stepper li').forEach(el=>{el.removeAttribute('aria-current');el.classList.add('done');});
     track('rental_quote_review',{duration:data.duration,equipment_type:data.equipment});
     // This is a prepared request, not a sent message, CRM-qualified lead, or confirmed rental.
@@ -157,8 +191,25 @@
     try {await navigator.clipboard.writeText(message);$('#copy-feedback').textContent='Mensaje copiado. Puedes pegarlo en tu conversación con ROCCMACH.';}
     catch {$('#copy-feedback').textContent='Abre «Ver el mensaje completo» para seleccionarlo y copiarlo.';$('.message-details').open=true;}
   });
-  whatsappLink.addEventListener('click',()=>track('rental_whatsapp_open',{request_type:'monthly',duration:form.elements.duration.value}));
-  $('#short-contact').addEventListener('click',()=>track('rental_whatsapp_open',{request_type:'short'}));
+  whatsappButton.addEventListener('click', () => {
+    // Only a reviewed B2B monthly request may produce the Ads action. An open
+    // is an intent signal, never a confirmed message, qualified lead or sale.
+    if (review.hidden || !form.hidden || !message || !reviewedTerm ||
+        reviewedTerm !== monthlyTerms.get(form.elements.duration.value) ||
+        !form.elements.privacy.checked || !form.checkValidity()) return;
+    // Keep the prefilled URL out of outbound-link analytics and preserve the
+    // user's ability to reopen WhatsApp even after the first conversion.
+    window.open(whatsappUrl + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    if (monthlyClickReported) return;
+    monthlyClickReported = true;
+    track('rental_whatsapp_open', {request_type:'monthly',duration:form.elements.duration.value});
+    measure('Click_whatsapp', {request_type:'monthly', rental_term:reviewedTerm});
+  });
+  $('#short-contact').addEventListener('click', () => {
+    if (!isShort() || form.hidden) return;
+    track('rental_whatsapp_open', {request_type:'short'});
+    measure('rental_short_whatsapp');
+  });
   $$('[data-event]').forEach(el=>el.addEventListener('click',()=>track(el.dataset.event,{placement:'rental_landing'})));
   $$('[data-cta]').forEach(el=>el.addEventListener('click',()=>track('rental_quote_cta',{placement:el.dataset.cta})));
   function selectAndQuote(field,value,label) {
