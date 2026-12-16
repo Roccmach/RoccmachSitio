@@ -23,12 +23,15 @@ const html = `<!doctype html>
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.roccmach.com/renta">
   <meta property="og:url" content="https://www.roccmach.com/renta">
-  <meta property="og:image" content="https://www.roccmach.com/renta/assets/hero-roccmach.webp">
+  <meta property="og:image" content="https://www.roccmach.com/renta/assets/flotilla-roccmach.jpeg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="665">
+  <meta property="og:image:alt" content="Tráiler ROCCMACH en carretera con cuatro montacargas Toyota">
   <link rel="icon" href="/renta/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/renta/assets/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/renta/assets/hero-roccmach.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/renta/assets/flotilla-roccmach.jpeg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/renta/assets/fonts.css">
-  <link rel="stylesheet" href="/renta/styles.css">
+  <link rel="stylesheet" href="/renta/styles.css?v=flotilla1">
   <script defer src="/renta/app.js?v=giro1"></script>
   <script>
   if (['www.roccmach.com','roccmach.com'].includes(location.hostname)) {
@@ -56,17 +59,19 @@ const html = `<!doctype html>
 
   <main>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-photo" src="/renta/assets/hero-roccmach.webp" width="1800" height="748" fetchpriority="high" alt="Montacargas transportado en una unidad ROCCMACH en Guadalajara">
-      <div class="hero-shade"></div>
+      <div class="hero-scene">
+        <img class="hero-photo" src="/renta/assets/flotilla-roccmach.jpeg" width="1600" height="665" fetchpriority="high" alt="Tráiler de ROCCMACH en carretera con cuatro montacargas Toyota">
+      </div>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow light-red">Renta empresarial · Guadalajara</p>
           <h1 id="hero-title">RENTA DE<br>MONTACARGAS<br><span>DESDE UN MES.</span></h1>
+        </div>
+        <div class="hero-offer">
           <p class="hero-description">El equipo para el ritmo de tu empresa. Cotiza uno o varios montacargas para tu almacén, planta o centro de distribución.</p>
           <div class="hero-actions"><a href="#cotizar" class="btn btn-red" data-cta="hero">Cotizar renta mensual</a><a href="#equipos" class="text-link light">Explorar equipos</a></div>
           <p class="hero-detail">Comparte plazo, capacidad y ubicación.<br>Revisamos la opción de renta para tu operación.</p>
         </div>
-        <div class="hero-caption"><span>ROCCMACH EN MOVIMIENTO</span><p>Tu operación.<br><strong>Equipada por mes.</strong></p></div>
       </div>
       <div class="hero-bottom container"><span><strong>1 mes o más</strong>Plazo de renta</span><span><strong>Una o varias unidades</strong>Según tu necesidad</span><span><strong>Cotización a medida</strong>Equipo, ubicación y uso</span></div>
     </section>
@@ -75,13 +80,19 @@ const html = `<!doctype html>
 
     <section class="quote-section section-pad" id="cotizar" aria-labelledby="quote-title">
       <div class="container quote-layout">
-        <div class="quote-intro">
-          <p class="eyebrow light-red">Cotización empresarial</p>
-          <h2 id="quote-title">TU SIGUIENTE<br>EQUIPO.<br><span class="outline-text">TU PLAZO.</span></h2>
-          <p>Cuéntanos qué necesita tu operación. Preparamos una solicitud clara para que nuestro equipo revise disponibilidad y condiciones contigo.</p>
-          <ul class="quote-benefits"><li>Renta desde un mes para empresas.</li><li>Opciones según capacidad y tipo de trabajo.</li><li>Atención personalizada por WhatsApp.</li></ul>
-          <div class="help-block"><span>¿No sabes qué equipo elegir?</span><p>Selecciona «Necesito asesoría». El peso, la altura y el espacio de trabajo nos ayudan a orientarte.</p></div>
-          <a class="phone-link" href="${phoneUrl}" data-event="phone_click"><svg aria-hidden="true"><use href="#icon-phone"/></svg>${rentalPhone}</a>
+        <div class="quote-overview">
+          <figure class="quote-vehicle">
+            <div class="cab-frame"><img src="/renta/assets/cabina-roccmach.jpeg" width="1600" height="665" alt="Cabina del tráiler con el logotipo de ROCCMACH Maquinaria Industrial en la puerta" loading="lazy" decoding="async"></div>
+            <figcaption>ROCCMACH EN MOVIMIENTO</figcaption>
+          </figure>
+          <div class="quote-intro">
+            <p class="eyebrow light-red">Cotización empresarial</p>
+            <h2 id="quote-title">TU SIGUIENTE<br>EQUIPO.<br><span class="outline-text">TU PLAZO.</span></h2>
+            <p>Cuéntanos qué necesita tu operación. Preparamos una solicitud clara para que nuestro equipo revise disponibilidad y condiciones contigo.</p>
+            <ul class="quote-benefits"><li>Renta desde un mes para empresas.</li><li>Opciones según capacidad y tipo de trabajo.</li><li>Atención personalizada por WhatsApp.</li></ul>
+            <div class="help-block"><span>¿No sabes qué equipo elegir?</span><p>Selecciona «Necesito asesoría». El peso, la altura y el espacio de trabajo nos ayudan a orientarte.</p></div>
+            <a class="phone-link" href="${phoneUrl}" data-event="phone_click"><svg aria-hidden="true"><use href="#icon-phone"/></svg>${rentalPhone}</a>
+          </div>
         </div>
         <div class="quote-card">
           <div class="form-heading"><span class="form-kicker">TU SOLICITUD DE RENTA</span><span id="step-count">Paso 1 de 3</span></div>
