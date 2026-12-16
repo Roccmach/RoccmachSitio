@@ -31,7 +31,7 @@ const html = `<!doctype html>
   <link rel="preload" href="/renta/assets/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/renta/assets/flotilla-roccmach.jpeg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/renta/assets/fonts.css">
-  <link rel="stylesheet" href="/renta/styles.css?v=flotilla1">
+  <link rel="stylesheet" href="/renta/styles.css?v=yale1">
   <script defer src="/renta/app.js?v=giro1"></script>
   <script>
   if (['www.roccmach.com','roccmach.com'].includes(location.hostname)) {
@@ -265,7 +265,10 @@ const html = `<!doctype html>
       </div>
     </div></section>
 
-    <section class="proof-section" aria-labelledby="proof-title"><div class="container proof-layout"><figure><img src="/renta/assets/experiencia-renta.webp" alt="Fotografía publicada por ROCCMACH junto al testimonio de Alfonso Hernández sobre un servicio de renta" width="720" height="960" loading="lazy"><figcaption>Experiencia de renta publicada por ROCCMACH.</figcaption></figure><div class="proof-copy"><p class="eyebrow light-red">Experiencias de nuestros clientes</p><h2 id="proof-title">RESPALDO<br>EN EL <span class="outline-text">TRABAJO.</span></h2><blockquote>«Rentamos un montacargas para la carga y descarga de mercancía.»</blockquote><p class="quote-author">Alfonso Hernández<span>Experiencia de servicio de renta</span></p><p class="proof-note">Este testimonio describe un servicio de renta; no especifica su duración.</p><a class="text-link light" href="https://www.roccmach.com/#testimonios" target="_blank" rel="noopener noreferrer">Ver testimonio en el sitio oficial</a></div></div></section>
+    <section class="proof-section" aria-labelledby="proof-title"><div class="container proof-layout" id="testimonio"><figure>
+      <img src="/renta/assets/montacargas-yale-roccmach.webp" alt="Montacargas Yale amarillo de tres cuartos con el mástil y las dos horquillas a la vista" width="960" height="1280" loading="lazy" decoding="async">
+      <figcaption>Montacargas Yale del catálogo de ROCCMACH · Imagen de referencia</figcaption>
+    </figure><div class="proof-copy"><p class="eyebrow light-red">Experiencias de nuestros clientes</p><h2 id="proof-title">RESPALDO<br>EN EL <span class="outline-text">TRABAJO.</span></h2><blockquote>«Rentamos un montacargas para la carga y descarga de mercancía.»</blockquote><p class="quote-author">Alfonso Hernández<span>Experiencia de servicio de renta</span></p><p class="proof-note">Este testimonio describe un servicio de renta; no especifica su duración.</p><a class="text-link light" href="https://www.roccmach.com/#testimonios" target="_blank" rel="noopener noreferrer">Ver testimonio en el sitio oficial</a></div></div></section>
 
     <section class="faq-section section-pad" id="preguntas" aria-labelledby="faq-title"><div class="container faq-layout"><div><p class="eyebrow">Resolvamos tus dudas</p><h2 id="faq-title">ANTES DE<br><span class="red-text">RENTAR.</span></h2><p>Las condiciones finales se detallan en tu cotización y contrato.</p><a class="text-link" href="#cotizar">Quiero revisar mi caso</a></div><div class="faq-list">
       <details open><summary>¿Cuál es el plazo mínimo de renta?<span aria-hidden="true"></span></summary><div>La renta mensual para empresas comienza desde un mes. Puedes indicar uno, varios meses o un plazo mayor para revisar la opción que se ajuste a tu operación.</div></details>
