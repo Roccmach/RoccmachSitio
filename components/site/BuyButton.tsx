@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { waLink } from "@/lib/config";
+import { WhatsAppDialog } from "./WhatsAppContact";
 
 export default function BuyButton({
   slug,
@@ -12,6 +12,7 @@ export default function BuyButton({
   whatsapp: string;
   label?: string;
 }) {
+  const [showMessage, setShowMessage] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,7 +34,7 @@ export default function BuyButton({
 
       // Sin credenciales aún → fallback a WhatsApp para no perder la venta.
       if (data.reason === "not_configured") {
-        window.open(waLink(`Hola ROCCMACH, quiero comprar el equipo ${slug}`, whatsapp), "_blank");
+        setShowMessage(true);
         return;
       }
 
@@ -54,7 +55,15 @@ export default function BuyButton({
         </svg>
         {loading ? "Redirigiendo…" : label}
       </button>
-      {error && <p style={{ color: "var(--red)", fontSize: ".85rem", marginTop: 8 }}>{error}</p>}
+      {showMessage && (
+        <WhatsAppDialog whatsapp={whatsapp} product={slug} initialIntent="Compra" onDismiss={() => setShowMessage(false)} />
+      )}
+      {error && (
+        <p style={{ color: "var(--red)", fontSize: ".85rem", marginTop: 8 }}>
+          <button type="button" onClick={() => setShowMessage(true)} aria-haspopup="dialog"
+            style={{ cursor: "pointer", textDecoration: "underline" }}>{error}</button>
+        </p>
+      )}
     </>
   );
 }
