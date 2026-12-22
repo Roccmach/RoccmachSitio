@@ -398,3 +398,32 @@ html{scroll-behavior:smooth;scroll-padding-top:108px}body{margin:0;background:#0
 #rocc-rental-root .desktop-nav a,#rocc-rental-root .nav-cta,#rocc-rental-root .equipment-card .btn,#rocc-rental-root .form-actions .btn,#rocc-rental-root .short-notice .btn,#rocc-rental-root .footer-grid>div>a:not(.footer-brand),#rocc-rental-root .footer-grid>div>span{font-size:.875rem}
 #rocc-rental-root .image-tag,#rocc-rental-root .proof-layout figcaption,#rocc-rental-root .form-kicker,#rocc-rental-root .form-heading,#rocc-rental-root .equipment-type,#rocc-rental-root .operation-label{font-size:.75rem}
 @media(max-width:720px){#rocc-rental-root .quote-intro h2 br:first-of-type,#rocc-rental-root .equipment-body h3 br{display:initial}#rocc-rental-root .operation-tabs button{font-size:.875rem}#rocc-rental-root .quote-intro>p:not(.eyebrow){font-size:1rem}#rocc-rental-root .form-actions .btn{padding-inline:10px;font-size:.82rem}#rocc-rental-root .review-details>div{grid-template-columns:90px 1fr}#rocc-rental-root .footer-grid{grid-template-columns:1fr}#rocc-rental-root .footer-grid>div:first-child{grid-column:auto}}
+
+/* Acceso mensual directo y cotización guiada opcional. */
+#rocc-rental-root .hero-actions{gap:14px 20px}
+#rocc-rental-root .hero-actions .btn{font-size:.84rem;padding-inline:18px}
+#rocc-rental-root .hero-actions .text-link{font-size:.88rem}
+#rocc-rental-root .hero-detail{max-width:48ch;color:#d5d5da}
+#rocc-rental-root .quick-option{border-bottom:1px solid #dddde1;padding-bottom:14px;margin-bottom:20px}
+#rocc-rental-root .quick-option strong{font:700 .94rem/1.5 Poppins,Arial,sans-serif}
+#rocc-rental-root .quick-link{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 0;background:transparent;border:0;color:#066635;font:700 .88rem/1.45 Poppins,Arial,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#rocc-rental-root .quick-link:hover{color:#053e24}
+#rocc-rental-root .floating-whatsapp{border:0;gap:0}
+#rocc-rental-root .floating-whatsapp:is(:hover,:focus-visible){gap:10px}
+#rocc-rental-root .floating-whatsapp.is-hidden{display:none}
+#rocc-rental-root .quote-card{scroll-margin-top:10px}
+#rocc-rental-root .form-heading{gap:12px;flex-wrap:wrap}
+@media(max-width:720px){
+  #rocc-rental-root .quote-card{order:-1}
+  #rocc-rental-root .quote-intro .phone-link{display:inline-flex;margin-top:14px}
+  #rocc-rental-root .hero-actions{justify-content:flex-start}
+  #rocc-rental-root .mobile-quote-bar{padding-inline:clamp(10px,4vw,20px);gap:8px}
+  #rocc-rental-root .mobile-quote-bar .btn{gap:7px;padding-inline:14px;min-height:46px}
+  #rocc-rental-root .mobile-quote-bar svg{width:20px;height:20px}
+  #rocc-rental-root .site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){
+  #rocc-rental-root .hero-actions{justify-content:center;gap:10px}
+  #rocc-rental-root .hero-actions .text-link{min-height:42px}
+  #rocc-rental-root .hero-detail{margin-top:8px;text-align:center}
+}
