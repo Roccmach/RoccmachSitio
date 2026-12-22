@@ -1,4 +1,5 @@
-/* Form requests are reviewed before WhatsApp opens. CRM-confirmed quality is a separate event. */
+/* The monthly quick chat and reviewed form share one click event per page.
+   Neither path confirms a message, a lead in the CRM, or a rental. */
 (() => {
   'use strict';
   const root = document.getElementById('rocc-rental-root');
@@ -16,6 +17,8 @@
   let reviewedTerm = '';
   let monthlyClickReported = false;
   const card = $('.quote-card');
+  const mobileBar = $('.mobile-quote-bar');
+  const quickButtons = $$('[data-quick-wa]');
   const error = $('#form-error');
   let step = 1;
   let started = false;
@@ -78,6 +81,7 @@
     form.hidden = false;
     review.hidden = true;
     reviewedTerm = '';
+    syncQuickChat();
     $$('.form-step').forEach(el => el.hidden = Number(el.dataset.step) !== number);
     $$('.stepper li').forEach((el,i) => {
       el.classList.toggle('done', i+1 < number);
@@ -92,8 +96,16 @@
     }
   }
   function isShort() {return form.elements.duration.value === 'Menos de un mes';}
+  function syncQuickChat() {
+    const allow = !isShort() && review.hidden;
+    quickButtons.forEach(button => {button.hidden = !allow;});
+    $('#quick-note').hidden = !allow;
+    $('.quick-option').hidden = !allow || step !== 1;
+    mobileBar.hidden = !allow;
+  }
   function durationChanged() {
     clearError();
+    syncQuickChat();
     $('#short-notice').hidden = !isShort();
     $('#monthly-fields').hidden = isShort();
     if(isShort()) track('rental_short_request_selected');
@@ -109,7 +121,13 @@
     clearError();
   });
   syncIndustry();
-  window.addEventListener('pageshow', syncIndustry);
+  function restoreForm() {
+    syncIndustry();
+    syncQuickChat();
+    $('#short-notice').hidden = !isShort();
+    $('#monthly-fields').hidden = isShort();
+  }
+  window.addEventListener('pageshow', restoreForm);
   function validateCurrent() {
     clearError();
     if(step === 1) {
@@ -181,6 +199,7 @@
     $('#message-preview').textContent=message;
     reviewedTerm=monthlyTerms.get(data.duration);
     form.hidden=true;review.hidden=false;$('#step-count').textContent='Revisión';
+    syncQuickChat();
     $$('.stepper li').forEach(el=>{el.removeAttribute('aria-current');el.classList.add('done');});
     track('rental_quote_review',{duration:data.duration,equipment_type:data.equipment});
     // This is a prepared request, not a sent message, CRM-qualified lead, or confirmed rental.
@@ -191,19 +210,26 @@
     try {await navigator.clipboard.writeText(message);$('#copy-feedback').textContent='Mensaje copiado. Puedes pegarlo en tu conversación con ROCCMACH.';}
     catch {$('#copy-feedback').textContent='Abre «Ver el mensaje completo» para seleccionarlo y copiarlo.';$('.message-details').open=true;}
   });
+  function openMonthlyChat(text, path, placement, term) {
+    // Keep the message out of outbound-link analytics. The user sends it in WhatsApp.
+    window.open(whatsappUrl + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    if (monthlyClickReported) return;
+    monthlyClickReported = true;
+    const fields = {request_type:'monthly', rental_term:term, contact_path:path, cta_placement:placement};
+    track('rental_whatsapp_open', {...fields, duration:path === 'quick' ? 'Desde un mes' : form.elements.duration.value});
+    measure('Click_whatsapp', fields);
+  }
+  quickButtons.forEach(button => button.addEventListener('click', () => {
+    if (isShort() || !review.hidden || button.hidden) return;
+    // The quick path never copies personal data or unfinished fields from the form.
+    const text = 'Hola ROCCMACH, quiero cotizar la renta de montacargas para mi empresa por un mes o más. ¿Qué opciones tienen y qué datos necesitan para cotizar?';
+    openMonthlyChat(text,'quick',button.dataset.quickWa,'1m_plus');
+  }));
   whatsappButton.addEventListener('click', () => {
-    // Only a reviewed B2B monthly request may produce the Ads action. An open
-    // is an intent signal, never a confirmed message, qualified lead or sale.
     if (review.hidden || !form.hidden || !message || !reviewedTerm ||
         reviewedTerm !== monthlyTerms.get(form.elements.duration.value) ||
         !form.elements.privacy.checked || !form.checkValidity()) return;
-    // Keep the prefilled URL out of outbound-link analytics and preserve the
-    // user's ability to reopen WhatsApp even after the first conversion.
-    window.open(whatsappUrl + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-    if (monthlyClickReported) return;
-    monthlyClickReported = true;
-    track('rental_whatsapp_open', {request_type:'monthly',duration:form.elements.duration.value});
-    measure('Click_whatsapp', {request_type:'monthly', rental_term:reviewedTerm});
+    openMonthlyChat(message,'detailed','review',reviewedTerm);
   });
   $('#short-contact').addEventListener('click', () => {
     if (!isShort() || form.hidden) return;
@@ -324,9 +350,19 @@
   let scrollTick=false;
   window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{header.classList.toggle('is-sticky',window.scrollY>120);scrollTick=false;});}},{passive:true});
   header.classList.toggle('is-sticky',window.scrollY>120);
-  const mobileBar=$('.mobile-quote-bar');
+  restoreForm();
   if('IntersectionObserver' in window){
-    new IntersectionObserver(entries=>{mobileBar.classList.toggle('is-hidden',entries[0].isIntersecting);},{threshold:0,rootMargin:'-70px 0px -65px 0px'}).observe(card);
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        if(entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      mobileBar.classList.toggle('is-hidden', visible.size > 0);
+      $('.floating-whatsapp').classList.toggle('is-hidden', visible.size > 0);
+    },{threshold:0, rootMargin:'-75px 0px -75px 0px'});
+    observer.observe(card);
+    observer.observe($('.hero-actions'));
   }
   track('rental_landing_view');
 })();

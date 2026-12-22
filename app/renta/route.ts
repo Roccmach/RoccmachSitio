@@ -31,8 +31,8 @@ const html = `<!doctype html>
   <link rel="preload" href="/renta/assets/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/renta/assets/flotilla-roccmach.jpeg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/renta/assets/fonts.css">
-  <link rel="stylesheet" href="/renta/styles.css?v=yale1">
-  <script defer src="/renta/app.js?v=ads1"></script>
+  <link rel="stylesheet" href="/renta/styles.css?v=mensual-20261221">
+  <script defer src="/renta/app.js?v=mensual-20261221"></script>
   <script>
   if (['www.roccmach.com','roccmach.com'].includes(location.hostname)) {
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -51,7 +51,7 @@ const html = `<!doctype html>
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#equipos">Equipos</a><a href="#condiciones">La renta</a><a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn btn-red nav-cta" href="#cotizar" data-cta="header">Cotizar renta mensual</a>
+      <a class="btn btn-red nav-cta" href="#cotizar" data-cta="header">Cotización detallada</a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Navegación móvil" hidden><a href="#equipos">Equipos para tu operación</a><a href="#guia-equipo">Guía para elegir equipo</a><a href="#planea-tu-renta">Planea tus unidades</a><a href="#condiciones">Condiciones de renta</a><a href="#prepara-la-entrega">Prepara la entrega</a><a href="#preguntas">Preguntas frecuentes</a><a href="#cotizar">Cotizar renta mensual</a></nav>
@@ -68,9 +68,12 @@ const html = `<!doctype html>
           <h1 id="hero-title">RENTA DE<br>MONTACARGAS<br><span>DESDE UN MES.</span></h1>
         </div>
         <div class="hero-offer">
-          <p class="hero-description">El equipo para el ritmo de tu empresa. Cotiza uno o varios montacargas para tu almacén, planta o centro de distribución.</p>
-          <div class="hero-actions"><a href="#cotizar" class="btn btn-red" data-cta="hero">Cotizar renta mensual</a><a href="#equipos" class="text-link light">Explorar equipos</a></div>
-          <p class="hero-detail">Comparte plazo, capacidad y ubicación.<br>Revisamos la opción de renta para tu operación.</p>
+          <p class="hero-description">Cotiza uno o varios montacargas para tu empresa. Si aún no sabes qué capacidad necesitas, te ayudamos a elegir.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-green" data-quick-wa="hero" aria-describedby="quick-note" hidden><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Cotizar por WhatsApp</button>
+            <a href="#cotizar" class="text-link light" data-cta="hero">Cotizar con más detalles</a>
+          </div>
+          <p id="quick-note" class="hero-detail" hidden>Para rentas de un mes o más. Puedes revisar y enviar el mensaje en WhatsApp sin llenar el formulario.</p>
         </div>
       </div>
       <div class="hero-bottom container"><span><strong>1 mes o más</strong>Plazo de renta</span><span><strong>Una o varias unidades</strong>Según tu necesidad</span><span><strong>Cotización a medida</strong>Equipo, ubicación y uso</span></div>
@@ -95,7 +98,11 @@ const html = `<!doctype html>
           </div>
         </div>
         <div class="quote-card">
-          <div class="form-heading"><span class="form-kicker">TU SOLICITUD DE RENTA</span><span id="step-count">Paso 1 de 3</span></div>
+          <div class="quick-option" hidden>
+            <strong>¿Buscas renta desde un mes?</strong>
+            <button type="button" class="quick-link" data-quick-wa="form" hidden><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>Abrir WhatsApp sin llenar el formulario</button>
+          </div>
+          <div class="form-heading"><span class="form-kicker">COTIZACIÓN DETALLADA</span><span id="step-count">Paso 1 de 3</span></div>
           <ol class="stepper" aria-label="Progreso de cotización"><li aria-current="step">Plazo y empresa</li><li>Tu operación</li><li>Contacto</li></ol>
           <form id="rental-form" novalidate>
             <div class="form-step" data-step="1">
@@ -285,8 +292,8 @@ const html = `<!doctype html>
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a href="#inicio" class="footer-brand" aria-label="Volver al inicio"><img src="/renta/assets/logo-roccmach.png" width="225" height="65" alt="ROCCMACH · Maquinaria Industrial" loading="lazy"></a><p>Maquinaria industrial.<br>Atención para tu operación empresarial.</p></div><div><h3>RENTA MENSUAL</h3><a href="#equipos">Tipos de equipo</a><a href="#guia-equipo">Guía de operación</a><a href="#planea-tu-renta">Planea tu renta</a><a href="#prepara-la-entrega">Prepara la entrega</a><a href="#condiciones">Condiciones de renta</a><a href="#preguntas">Preguntas frecuentes</a><a href="#cotizar">Solicitar cotización</a></div><div><h3>HABLEMOS</h3><a href="${phoneUrl}" data-event="phone_click">+52 ${rentalPhone}</a><a href="mailto:contacto@roccmach.com">contacto@roccmach.com</a><span>Guadalajara, Jalisco · México</span><a href="https://www.roccmach.com/" target="_blank" rel="noopener noreferrer">Conoce ROCCMACH</a></div></div><div class="footer-bottom"><span>© 2026 ROCCMACH Maquinaria Industrial.</span><div><a href="https://www.roccmach.com/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a><a href="https://www.roccmach.com/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></div></div></div></footer>
-  <a href="#cotizar" class="floating-whatsapp" aria-label="Preparar cotización mensual por WhatsApp" data-cta="floating"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg><span>Cotizar por WhatsApp</span></a>
-  <div class="mobile-quote-bar"><div><strong>RENTA MENSUAL</strong><span>Para tu empresa</span></div><a href="#cotizar" class="btn btn-red" data-cta="mobile">Cotizar</a></div>
+  <button class="floating-whatsapp" type="button" aria-label="Abrir WhatsApp para renta empresarial desde un mes" data-quick-wa="floating" hidden><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg><span>Renta mensual</span></button>
+  <div class="mobile-quote-bar" hidden><div><strong>DESDE UN MES</strong><span>Para empresas</span></div><button type="button" class="btn btn-green" data-quick-wa="mobile" aria-label="Abrir WhatsApp para renta empresarial desde un mes" hidden><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>WhatsApp</button></div>
   <div id="selection-notice" class="selection-notice" role="status" hidden></div>
 
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
